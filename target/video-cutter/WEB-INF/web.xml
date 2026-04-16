@@ -13,35 +13,8 @@
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
     
-    <!-- ============= SERVLET DECLARATIONS ============= -->
+    <!-- ============= JSP SERVLET DECLARATIONS (Only for nice URLs) ============= -->
     
-    <!-- Backend Servlets -->
-    <servlet>
-        <servlet-name>UploadServlet</servlet-name>
-        <servlet-class>main.java.com.videocutter.servlet.UploadServlet</servlet-class>
-        <multipart-config>
-            <max-file-size>524288000</max-file-size>
-            <max-request-size>1048576000</max-request-size>
-            <file-size-threshold>10485760</file-size-threshold>
-        </multipart-config>
-    </servlet>
-    
-    <servlet>
-        <servlet-name>TrimServlet</servlet-name>
-        <servlet-class>main.java.com.videocutter.servlet.TrimServlet</servlet-class>
-    </servlet>
-    
-    <servlet>
-        <servlet-name>DownloadServlet</servlet-name>
-        <servlet-class>main.java.com.videocutter.servlet.DownloadServlet</servlet-class>
-    </servlet>
-    
-    <servlet>
-        <servlet-name>ClearServlet</servlet-name>
-        <servlet-class>main.java.com.videocutter.servlet.ClearServlet</servlet-class>
-    </servlet>
-    
-    <!-- JSP Servlet Declarations -->
     <servlet>
         <servlet-name>HomePage</servlet-name>
         <jsp-file>/index.jsp</jsp-file>
@@ -98,34 +71,8 @@
         <jsp-file>/terms.jsp</jsp-file>
     </servlet>
     
-    <!-- ============= SERVLET MAPPINGS ============= -->
+    <!-- ============= JSP SERVLET MAPPINGS (Nice URLs) ============= -->
     
-    <!-- Backend API Mappings -->
-    <servlet-mapping>
-        <servlet-name>UploadServlet</servlet-name>
-        <url-pattern>/api/upload</url-pattern>
-        <url-pattern>/videotrimmer/upload</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>TrimServlet</servlet-name>
-        <url-pattern>/api/trim</url-pattern>
-        <url-pattern>/videotrimmer/trim</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>DownloadServlet</servlet-name>
-        <url-pattern>/api/download</url-pattern>
-        <url-pattern>/videotrimmer/download</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>ClearServlet</servlet-name>
-        <url-pattern>/api/clear</url-pattern>
-        <url-pattern>/videotrimmer/clear</url-pattern>
-    </servlet-mapping>
-    
-    <!-- Page Mappings -->
     <servlet-mapping>
         <servlet-name>HomePage</servlet-name>
         <url-pattern>/videotrimmer</url-pattern>
