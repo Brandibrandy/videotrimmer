@@ -12,7 +12,7 @@ import javax.servlet.http.HttpServletResponse;
 import java.io.File;
 import java.io.IOException;
 
-@WebServlet("/trim")
+@WebServlet("/api/trim")
 public class TrimServlet extends HttpServlet {
     
     private VideoTrimService videoTrimService = new VideoTrimService();
@@ -20,6 +20,8 @@ public class TrimServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
+        
+        System.out.println("=== TrimServlet received request ===");
         
         try {
             String sessionId = request.getSession(true).getId();
@@ -31,38 +33,27 @@ public class TrimServlet extends HttpServlet {
                 return;
             }
             
-            double startTime;
-            double endTime;
+            double startTime = Double.parseDouble(request.getParameter("startTime"));
+            double endTime = Double.parseDouble(request.getParameter("endTime"));
             
-            try {
-                startTime = Double.parseDouble(request.getParameter("startTime"));
-                endTime = Double.parseDouble(request.getParameter("endTime"));
-            } catch (NumberFormatException e) {
-                JsonUtil.sendError(response, "Invalid time parameters");
-                return;
-            }
+            System.out.println("Trim params: start=" + startTime + ", end=" + endTime);
             
             if (!videoTrimService.validateTrimParams(startTime, endTime, videoInfo.getDuration())) {
-                JsonUtil.sendError(response, "Invalid trim parameters. Check start and end times.");
+                JsonUtil.sendError(response, "Invalid trim parameters");
                 return;
             }
             
             File inputFile = FileUtil.getUploadedFile(sessionId, uploadedFileName);
-            if (!inputFile.exists()) {
-                JsonUtil.sendError(response, "Video file not found");
-                return;
-            }
-            
             File outputFile = FileUtil.getTrimmedFile(sessionId, videoInfo.getFileName());
+            
             boolean success = videoTrimService.trimVideo(inputFile, outputFile, startTime, endTime);
             
             if (success) {
                 request.getSession().setAttribute("trimmedFileName", outputFile.getName());
-                
                 JsonUtil.sendSuccessWithData(response, "Video trimmed successfully", 
                     new TrimResult(outputFile.getName(), outputFile.length(), endTime - startTime));
             } else {
-                JsonUtil.sendError(response, "Failed to trim video. Please try again.");
+                JsonUtil.sendError(response, "Failed to trim video");
             }
             
         } catch (Exception e) {
@@ -81,7 +72,6 @@ public class TrimServlet extends HttpServlet {
             this.fileSize = fileSize;
             this.duration = duration;
         }
-        
         public String getFileName() { return fileName; }
         public long getFileSize() { return fileSize; }
         public double getDuration() { return duration; }

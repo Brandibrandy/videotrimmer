@@ -12,18 +12,19 @@ import java.io.FileInputStream;
 import java.io.OutputStream;
 import java.io.IOException;
 
-@WebServlet("/download")
+@WebServlet("/api/download")
 public class DownloadServlet extends HttpServlet {
     
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
         
+        System.out.println("=== DownloadServlet received request ===");
+        
         try {
             String sessionId = request.getSession(true).getId();
             String trimmedFileName = (String) request.getSession().getAttribute("trimmedFileName");
             VideoInfo videoInfo = (VideoInfo) request.getSession().getAttribute("videoInfo");
-            String originalFileName = videoInfo != null ? videoInfo.getFileName() : "video.mp4";
             
             if (trimmedFileName == null) {
                 response.sendError(HttpServletResponse.SC_NOT_FOUND, "No trimmed video available");
@@ -37,26 +38,28 @@ public class DownloadServlet extends HttpServlet {
                 return;
             }
             
+            String originalFileName = videoInfo != null ? videoInfo.getFileName() : "video.mp4";
             String downloadFileName = "trimmed_" + originalFileName;
             
             response.setContentType(FileUtil.getMimeType(downloadFileName));
             response.setContentLength((int) trimmedFile.length());
             response.setHeader("Content-Disposition", "attachment; filename=\"" + downloadFileName + "\"");
             
-            try (FileInputStream fileInputStream = new FileInputStream(trimmedFile);
-                 OutputStream responseOutputStream = response.getOutputStream()) {
-                
+            try (FileInputStream fis = new FileInputStream(trimmedFile);
+                 OutputStream os = response.getOutputStream()) {
                 byte[] buffer = new byte[4096];
                 int bytesRead;
-                while ((bytesRead = fileInputStream.read(buffer)) != -1) {
-                    responseOutputStream.write(buffer, 0, bytesRead);
+                while ((bytesRead = fis.read(buffer)) != -1) {
+                    os.write(buffer, 0, bytesRead);
                 }
-                responseOutputStream.flush();
+                os.flush();
             }
+            
+            System.out.println("Download completed: " + downloadFileName);
             
         } catch (Exception e) {
             e.printStackTrace();
-            response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Download failed: " + e.getMessage());
+            response.sendError(HttpServletResponse.SC_INTERNAL_SERVER_ERROR, "Download failed");
         }
     }
 }

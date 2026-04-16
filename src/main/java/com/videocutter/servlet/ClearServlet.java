@@ -9,12 +9,14 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import java.io.IOException;
 
-@WebServlet("/clear")
+@WebServlet("/api/clear")
 public class ClearServlet extends HttpServlet {
     
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response) 
             throws ServletException, IOException {
+        
+        System.out.println("=== ClearServlet received request ===");
         
         try {
             String sessionId = request.getSession(true).getId();
@@ -25,6 +27,7 @@ public class ClearServlet extends HttpServlet {
             request.getSession().removeAttribute("trimmedFileName");
             
             JsonUtil.sendSuccess(response, "Session cleared successfully");
+            System.out.println("Session cleared for: " + sessionId);
             
         } catch (Exception e) {
             e.printStackTrace();
