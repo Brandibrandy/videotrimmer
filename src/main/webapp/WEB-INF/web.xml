@@ -11,18 +11,18 @@
     <!-- Welcome File List -->
     <welcome-file-list>
         <welcome-file>index.jsp</welcome-file>
-        <welcome-file>videotrimmer</welcome-file>
     </welcome-file-list>
     
-    <!-- Servlet Declarations with Nice Names -->
+    <!-- ============= SERVLET DECLARATIONS ============= -->
+    
+    <!-- Backend Servlets -->
     <servlet>
         <servlet-name>UploadServlet</servlet-name>
         <servlet-class>main.java.com.videocutter.servlet.UploadServlet</servlet-class>
         <multipart-config>
-            <location>${catalina.base}/temp</location>
-            <max-file-size>524288000</max-file-size> <!-- 500MB -->
-            <max-request-size>1048576000</max-request-size> <!-- 1000MB -->
-            <file-size-threshold>10485760</file-size-threshold> <!-- 10MB -->
+            <max-file-size>524288000</max-file-size>
+            <max-request-size>1048576000</max-request-size>
+            <file-size-threshold>10485760</file-size-threshold>
         </multipart-config>
     </servlet>
     
@@ -41,33 +41,7 @@
         <servlet-class>main.java.com.videocutter.servlet.ClearServlet</servlet-class>
     </servlet>
     
-    <!-- Servlet Mappings with Nice URLs -->
-    <servlet-mapping>
-        <servlet-name>UploadServlet</servlet-name>
-        <url-pattern>/api/upload</url-pattern>
-        <url-pattern>/videotrimmer/upload</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>TrimServlet</servlet-name>
-        <url-pattern>/api/trim</url-pattern>
-        <url-pattern>/videotrimmer/trim</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>DownloadServlet</servlet-name>
-        <url-pattern>/api/download</url-pattern>
-        <url-pattern>/videotrimmer/download</url-pattern>
-        <url-pattern>/download/*</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>ClearServlet</servlet-name>
-        <url-pattern>/api/clear</url-pattern>
-        <url-pattern>/videotrimmer/clear</url-pattern>
-    </servlet-mapping>
-    
-    <!-- JSP Mappings for Clean URLs -->
+    <!-- JSP Servlet Declarations -->
     <servlet>
         <servlet-name>HomePage</servlet-name>
         <jsp-file>/index.jsp</jsp-file>
@@ -98,7 +72,60 @@
         <jsp-file>/webm-trimmer.jsp</jsp-file>
     </servlet>
     
-    <!-- JSP Mappings for Clean URLs -->
+    <!-- Static Page Servlets -->
+    <servlet>
+        <servlet-name>AboutPage</servlet-name>
+        <jsp-file>/about.jsp</jsp-file>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>ContactPage</servlet-name>
+        <jsp-file>/contact.jsp</jsp-file>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>FAQPage</servlet-name>
+        <jsp-file>/faq.jsp</jsp-file>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>PrivacyPage</servlet-name>
+        <jsp-file>/privacy.jsp</jsp-file>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>TermsPage</servlet-name>
+        <jsp-file>/terms.jsp</jsp-file>
+    </servlet>
+    
+    <!-- ============= SERVLET MAPPINGS ============= -->
+    
+    <!-- Backend API Mappings -->
+    <servlet-mapping>
+        <servlet-name>UploadServlet</servlet-name>
+        <url-pattern>/api/upload</url-pattern>
+        <url-pattern>/videotrimmer/upload</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>TrimServlet</servlet-name>
+        <url-pattern>/api/trim</url-pattern>
+        <url-pattern>/videotrimmer/trim</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>DownloadServlet</servlet-name>
+        <url-pattern>/api/download</url-pattern>
+        <url-pattern>/videotrimmer/download</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>ClearServlet</servlet-name>
+        <url-pattern>/api/clear</url-pattern>
+        <url-pattern>/videotrimmer/clear</url-pattern>
+    </servlet-mapping>
+    
+    <!-- Page Mappings -->
     <servlet-mapping>
         <servlet-name>HomePage</servlet-name>
         <url-pattern>/videotrimmer</url-pattern>
@@ -110,70 +137,57 @@
         <servlet-name>MP4Trimmer</servlet-name>
         <url-pattern>/trim/mp4</url-pattern>
         <url-pattern>/mp4-cutter</url-pattern>
-        <url-pattern>/cut-mp4</url-pattern>
     </servlet-mapping>
     
     <servlet-mapping>
         <servlet-name>MOVTrimmer</servlet-name>
         <url-pattern>/trim/mov</url-pattern>
         <url-pattern>/mov-cutter</url-pattern>
-        <url-pattern>/cut-mov</url-pattern>
     </servlet-mapping>
     
     <servlet-mapping>
         <servlet-name>AVITrimmer</servlet-name>
         <url-pattern>/trim/avi</url-pattern>
         <url-pattern>/avi-cutter</url-pattern>
-        <url-pattern>/cut-avi</url-pattern>
     </servlet-mapping>
     
     <servlet-mapping>
         <servlet-name>MKVTrimmer</servlet-name>
         <url-pattern>/trim/mkv</url-pattern>
         <url-pattern>/mkv-cutter</url-pattern>
-        <url-pattern>/cut-mkv</url-pattern>
     </servlet-mapping>
     
     <servlet-mapping>
         <servlet-name>WEBMTrimmer</servlet-name>
         <url-pattern>/trim/webm</url-pattern>
         <url-pattern>/webm-cutter</url-pattern>
-        <url-pattern>/cut-webm</url-pattern>
     </servlet-mapping>
-
-
-
     
-## 12. **Additional Servlet Mapping Updates**
-
-To ensure all JSPs work with nice mappings, also add these to `web.xml`:
-
-```xml
-<!-- Additional Clean URL Mappings -->
-<servlet-mapping>
-    <servlet-name>AboutPage</servlet-name>
-    <url-pattern>/about</url-pattern>
-</servlet-mapping>
-
-<servlet-mapping>
-    <servlet-name>ContactPage</servlet-name>
-    <url-pattern>/contact</url-pattern>
-</servlet-mapping>
-
-<servlet-mapping>
-    <servlet-name>FAQPage</servlet-name>
-    <url-pattern>/faq</url-pattern>
-</servlet-mapping>
-
-<servlet-mapping>
-    <servlet-name>PrivacyPage</servlet-name>
-    <url-pattern>/privacy</url-pattern>
-</servlet-mapping>
-
-<servlet-mapping>
-    <servlet-name>TermsPage</servlet-name>
-    <url-pattern>/terms</url-pattern>
-</servlet-mapping>
+    <!-- Static Page Mappings -->
+    <servlet-mapping>
+        <servlet-name>AboutPage</servlet-name>
+        <url-pattern>/about</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>ContactPage</servlet-name>
+        <url-pattern>/contact</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>FAQPage</servlet-name>
+        <url-pattern>/faq</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>PrivacyPage</servlet-name>
+        <url-pattern>/privacy</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>TermsPage</servlet-name>
+        <url-pattern>/terms</url-pattern>
+    </servlet-mapping>
     
     <!-- Session Configuration -->
     <session-config>
@@ -215,19 +229,4 @@ To ensure all JSPs work with nice mappings, also add these to `web.xml`:
         <error-code>500</error-code>
         <location>/index.jsp</location>
     </error-page>
-    
-    <!-- Character Encoding Filter -->
-    <filter>
-        <filter-name>CharacterEncodingFilter</filter-name>
-        <filter-class>main.java.com.videocutter.filter.CharacterEncodingFilter</filter-class>
-        <init-param>
-            <param-name>encoding</param-name>
-            <param-value>UTF-8</param-value>
-        </init-param>
-    </filter>
-    
-    <filter-mapping>
-        <filter-name>CharacterEncodingFilter</filter-name>
-        <url-pattern>/*</url-pattern>
-    </filter-mapping>
 </web-app>
