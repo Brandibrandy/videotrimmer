@@ -1,0 +1,40 @@
+# Git files
+.git/
+.gitignore
+
+# Build directories
+target/
+build/
+bin/
+dist/
+
+# IDE files
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.vscode/
+
+# Log files
+*.log
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Docker files
+Dockerfile
+.dockerignore
+
+# Readme files
+README.md
+
+# Test files
+src/test/
+
+# Temporary files
+*.tmp
+*.temp
+temp/

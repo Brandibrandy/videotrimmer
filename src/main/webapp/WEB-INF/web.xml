@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+         http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+         version="4.0">
+    
+    <display-name>Video Cutter Application</display-name>
+    <description>Professional Video Trimming Tool</description>
+    
+    <!-- Welcome File List -->
+    <welcome-file-list>
+        <welcome-file>index.jsp</welcome-file>
+        <welcome-file>videotrimmer</welcome-file>
+    </welcome-file-list>
+    
+    <!-- Servlet Declarations with Nice Names -->
+    <servlet>
+        <servlet-name>UploadServlet</servlet-name>
+        <servlet-class>main.java.com.videocutter.servlet.UploadServlet</servlet-class>
+        <multipart-config>
+            <location>${catalina.base}/temp</location>
+            <max-file-size>524288000</max-file-size> <!-- 500MB -->
+            <max-request-size>1048576000</max-request-size> <!-- 1000MB -->
+            <file-size-threshold>10485760</file-size-threshold> <!-- 10MB -->
+        </multipart-config>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>TrimServlet</servlet-name>
+        <servlet-class>main.java.com.videocutter.servlet.TrimServlet</servlet-class>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>DownloadServlet</servlet-name>
+        <servlet-class>main.java.com.videocutter.servlet.DownloadServlet</servlet-class>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>ClearServlet</servlet-name>
+        <servlet-class>main.java.com.videocutter.servlet.ClearServlet</servlet-class>
+    </servlet>
+    
+    <!-- Servlet Mappings with Nice URLs -->
+    <servlet-mapping>
+        <servlet-name>UploadServlet</servlet-name>
+        <url-pattern>/api/upload</url-pattern>
+        <url-pattern>/videotrimmer/upload</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>TrimServlet</servlet-name>
+        <url-pattern>/api/trim</url-pattern>
+        <url-pattern>/videotrimmer/trim</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>DownloadServlet</servlet-name>
+        <url-pattern>/api/download</url-pattern>
+        <url-pattern>/videotrimmer/download</url-pattern>
+        <url-pattern>/download/*</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>ClearServlet</servlet-name>
+        <url-pattern>/api/clear</url-pattern>
+        <url-pattern>/videotrimmer/clear</url-pattern>
+    </servlet-mapping>
+    
+    <!-- JSP Mappings for Clean URLs -->
+    <servlet>
+        <servlet-name>HomePage</servlet-name>
+        <jsp-file>/index.jsp</jsp-file>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>MP4Trimmer</servlet-name>
+        <jsp-file>/mp4-trimmer.jsp</jsp-file>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>MOVTrimmer</servlet-name>
+        <jsp-file>/mov-trimmer.jsp</jsp-file>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>AVITrimmer</servlet-name>
+        <jsp-file>/avi-trimmer.jsp</jsp-file>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>MKVTrimmer</servlet-name>
+        <jsp-file>/mkv-trimmer.jsp</jsp-file>
+    </servlet>
+    
+    <servlet>
+        <servlet-name>WEBMTrimmer</servlet-name>
+        <jsp-file>/webm-trimmer.jsp</jsp-file>
+    </servlet>
+    
+    <!-- JSP Mappings for Clean URLs -->
+    <servlet-mapping>
+        <servlet-name>HomePage</servlet-name>
+        <url-pattern>/videotrimmer</url-pattern>
+        <url-pattern>/home</url-pattern>
+        <url-pattern>/</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>MP4Trimmer</servlet-name>
+        <url-pattern>/trim/mp4</url-pattern>
+        <url-pattern>/mp4-cutter</url-pattern>
+        <url-pattern>/cut-mp4</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>MOVTrimmer</servlet-name>
+        <url-pattern>/trim/mov</url-pattern>
+        <url-pattern>/mov-cutter</url-pattern>
+        <url-pattern>/cut-mov</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>AVITrimmer</servlet-name>
+        <url-pattern>/trim/avi</url-pattern>
+        <url-pattern>/avi-cutter</url-pattern>
+        <url-pattern>/cut-avi</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>MKVTrimmer</servlet-name>
+        <url-pattern>/trim/mkv</url-pattern>
+        <url-pattern>/mkv-cutter</url-pattern>
+        <url-pattern>/cut-mkv</url-pattern>
+    </servlet-mapping>
+    
+    <servlet-mapping>
+        <servlet-name>WEBMTrimmer</servlet-name>
+        <url-pattern>/trim/webm</url-pattern>
+        <url-pattern>/webm-cutter</url-pattern>
+        <url-pattern>/cut-webm</url-pattern>
+    </servlet-mapping>
+
+
+
+    
+## 12. **Additional Servlet Mapping Updates**
+
+To ensure all JSPs work with nice mappings, also add these to `web.xml`:
+
+```xml
+<!-- Additional Clean URL Mappings -->
+<servlet-mapping>
+    <servlet-name>AboutPage</servlet-name>
+    <url-pattern>/about</url-pattern>
+</servlet-mapping>
+
+<servlet-mapping>
+    <servlet-name>ContactPage</servlet-name>
+    <url-pattern>/contact</url-pattern>
+</servlet-mapping>
+
+<servlet-mapping>
+    <servlet-name>FAQPage</servlet-name>
+    <url-pattern>/faq</url-pattern>
+</servlet-mapping>
+
+<servlet-mapping>
+    <servlet-name>PrivacyPage</servlet-name>
+    <url-pattern>/privacy</url-pattern>
+</servlet-mapping>
+
+<servlet-mapping>
+    <servlet-name>TermsPage</servlet-name>
+    <url-pattern>/terms</url-pattern>
+</servlet-mapping>
+    
+    <!-- Session Configuration -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>false</secure>
+        </cookie-config>
+    </session-config>
+    
+    <!-- MIME Type Mappings -->
+    <mime-mapping>
+        <extension>mp4</extension>
+        <mime-type>video/mp4</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>mov</extension>
+        <mime-type>video/quicktime</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>avi</extension>
+        <mime-type>video/x-msvideo</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>mkv</extension>
+        <mime-type>video/x-matroska</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>webm</extension>
+        <mime-type>video/webm</mime-type>
+    </mime-mapping>
+    
+    <!-- Error Pages -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/index.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/index.jsp</location>
+    </error-page>
+    
+    <!-- Character Encoding Filter -->
+    <filter>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <filter-class>main.java.com.videocutter.filter.CharacterEncodingFilter</filter-class>
+        <init-param>
+            <param-name>encoding</param-name>
+            <param-value>UTF-8</param-value>
+        </init-param>
+    </filter>
+    
+    <filter-mapping>
+        <filter-name>CharacterEncodingFilter</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+</web-app>

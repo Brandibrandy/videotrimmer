@@ -1,0 +1,34 @@
+package main.java.com.videocutter.servlet;
+
+import main.java.com.videocutter.util.FileUtil;
+import main.java.com.videocutter.util.JsonUtil;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.io.IOException;
+
+@WebServlet("/clear")
+public class ClearServlet extends HttpServlet {
+    
+    @Override
+    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+            throws ServletException, IOException {
+        
+        try {
+            String sessionId = request.getSession(true).getId();
+            FileUtil.clearSessionFiles(sessionId);
+            
+            request.getSession().removeAttribute("videoInfo");
+            request.getSession().removeAttribute("uploadedFileName");
+            request.getSession().removeAttribute("trimmedFileName");
+            
+            JsonUtil.sendSuccess(response, "Session cleared successfully");
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            JsonUtil.sendError(response, "Failed to clear session: " + e.getMessage());
+        }
+    }
+}
