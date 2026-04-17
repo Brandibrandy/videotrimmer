@@ -1,4 +1,4 @@
-package main.java.com.videocutter.util;
+package com.videocutter.util;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;

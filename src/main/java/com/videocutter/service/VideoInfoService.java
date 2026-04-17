@@ -1,7 +1,7 @@
-package main.java.com.videocutter.service;
+package com.videocutter.service;
 
-import main.java.com.videocutter.model.VideoInfo;
-import main.java.com.videocutter.util.FileUtil;
+import com.videocutter.model.VideoInfo;
+import com.videocutter.util.FileUtil;
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.InputStreamReader;

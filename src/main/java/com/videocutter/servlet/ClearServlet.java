@@ -1,7 +1,7 @@
-package main.java.com.videocutter.servlet;
+package com.videocutter.servlet;
 
-import main.java.com.videocutter.util.FileUtil;
-import main.java.com.videocutter.util.JsonUtil;
+import com.videocutter.util.FileUtil;
+import com.videocutter.util.JsonUtil;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;

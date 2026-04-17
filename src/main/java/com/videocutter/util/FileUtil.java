@@ -1,4 +1,4 @@
-package main.java.com.videocutter.util;
+package com.videocutter.util;
 
 import java.io.File;
 import java.io.IOException;

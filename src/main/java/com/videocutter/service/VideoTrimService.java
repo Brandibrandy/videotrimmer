@@ -1,4 +1,4 @@
-package main.java.com.videocutter.service;
+package com.videocutter.service;
 
 import java.io.BufferedReader;
 import java.io.File;

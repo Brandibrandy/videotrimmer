@@ -1,4 +1,4 @@
-package main.java.com.videocutter.model;
+package com.videocutter.model;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;
