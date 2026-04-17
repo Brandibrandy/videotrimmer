@@ -3,9 +3,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>MP4 Video Cutter - Trim MP4 Videos Online | Professional Video Trimmer</title>
     <meta name="description" content="Free online MP4 video cutter. Trim, cut, and extract MP4 video segments with precise frame accuracy. No watermark, fast processing.">
+    <meta name="theme-color" content="#667eea">
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -24,7 +25,7 @@
             padding: 20px;
         }
         
-        /* Format Badge - Modern */
+        /* Format Badge */
         .format-badge {
             display: inline-block;
             background: linear-gradient(135deg, #ff6b6b, #ee5a24);
@@ -38,7 +39,7 @@
             letter-spacing: 1px;
         }
         
-        /* Upload Section - Modern Card */
+        /* Upload Section */
         .upload-section {
             background: rgba(255,255,255,0.98);
             border-radius: 28px;
@@ -105,7 +106,7 @@
             box-shadow: 0 6px 20px rgba(102,126,234,0.5);
         }
         
-        /* Info Panel - Modern Card */
+        /* Info Panel */
         .info-panel {
             background: rgba(255,255,255,0.98);
             border-radius: 24px;
@@ -121,14 +122,8 @@
         }
         
         @keyframes slideUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .info-title {
@@ -207,13 +202,13 @@
         .player-controls {
             display: flex;
             justify-content: center;
-            gap: 15px;
+            gap: 12px;
             margin-top: 20px;
             flex-wrap: wrap;
         }
         
         .control-btn {
-            padding: 10px 28px;
+            padding: 10px 24px;
             background: linear-gradient(135deg, #667eea, #764ba2);
             color: white;
             border: none;
@@ -223,18 +218,18 @@
             font-weight: 600;
             transition: all 0.3s;
             box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            min-width: 80px;
         }
         
-        .control-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        .control-btn:active {
+            transform: scale(0.96);
         }
         
-        /* Timeline Section */
+        /* Timeline Section - Mobile Optimized */
         .timeline-section {
             background: rgba(255,255,255,0.98);
             border-radius: 24px;
-            padding: 25px;
+            padding: 20px;
             margin-bottom: 30px;
             display: none;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
@@ -247,7 +242,7 @@
         
         .timeline-wrapper {
             position: relative;
-            margin: 30px 0;
+            margin: 20px 0;
         }
         
         .timeline {
@@ -258,13 +253,14 @@
             cursor: pointer;
             overflow: hidden;
             box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+            touch-action: none;
         }
         
         .timeline-progress {
             background: linear-gradient(90deg, #667eea, #764ba2);
             height: 100%;
             width: 0%;
-            transition: width 0.1s linear;
+            transition: width 0.05s linear;
             position: relative;
             border-radius: 40px;
         }
@@ -272,19 +268,27 @@
         .timeline-handle {
             position: absolute;
             top: -12px;
-            width: 28px;
+            width: 32px;
             height: 84px;
             background: white;
             border-radius: 20px;
             cursor: ew-resize;
+            touch-action: none;
             z-index: 10;
             box-shadow: 0 4px 15px rgba(0,0,0,0.2);
             border: 2px solid;
             transition: box-shadow 0.2s;
         }
         
-        .timeline-handle:hover {
-            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        /* Larger touch targets for mobile */
+        .timeline-handle::after {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: -20px;
+            right: -20px;
+            bottom: -20px;
+            background: transparent;
         }
         
         .timeline-handle.start {
@@ -302,7 +306,7 @@
         .timeline-handle.start::before {
             content: '◀';
             position: absolute;
-            left: 8px;
+            left: 10px;
             top: 50%;
             transform: translateY(-50%);
             color: white;
@@ -312,7 +316,7 @@
         .timeline-handle.end::before {
             content: '▶';
             position: absolute;
-            right: 8px;
+            right: 10px;
             top: 50%;
             transform: translateY(-50%);
             color: white;
@@ -324,41 +328,44 @@
             justify-content: space-between;
             margin-top: 15px;
             color: #666;
-            font-size: 13px;
+            font-size: 12px;
             font-weight: 500;
-            padding: 0 10px;
+            padding: 0 5px;
         }
         
-        /* Time Inputs */
+        /* Time Inputs - Mobile Optimized */
         .time-inputs {
             display: flex;
-            gap: 20px;
+            gap: 12px;
             justify-content: center;
-            margin: 25px 0;
+            margin: 20px 0;
             flex-wrap: wrap;
         }
         
         .time-input-group {
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 6px;
             text-align: center;
+            flex: 1;
+            min-width: 70px;
         }
         
         .time-input-group label {
             font-weight: 700;
             color: #667eea;
-            font-size: 12px;
+            font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
         
         .time-input-group input {
-            padding: 12px 16px;
+            padding: 10px 8px;
             border: 2px solid #e0e0e0;
             border-radius: 12px;
-            font-size: 16px;
-            width: 130px;
+            font-size: 14px;
+            width: 100%;
+            min-width: 80px;
             text-align: center;
             font-family: monospace;
             font-weight: 600;
@@ -366,51 +373,37 @@
             transition: all 0.3s;
         }
         
-        .time-input-group input:focus {
-            border-color: #667eea;
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
-        }
-        
         /* Action Buttons */
         .trim-actions {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             justify-content: center;
-            margin-top: 25px;
+            margin-top: 20px;
             flex-wrap: wrap;
         }
         
         .trim-btn {
-            padding: 14px 35px;
+            padding: 14px 28px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 14px;
             font-weight: 700;
             transition: all 0.3s;
             box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+            flex: 1;
+            min-width: 140px;
         }
         
-        .trim-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(102,126,234,0.5);
-        }
-        
-        .trim-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
+        .trim-btn:active {
+            transform: scale(0.96);
         }
         
         .clear-btn {
             background: linear-gradient(135deg, #f44336, #d32f2f);
             box-shadow: 0 4px 15px rgba(244,67,54,0.3);
-        }
-        
-        .clear-btn:hover {
-            box-shadow: 0 6px 20px rgba(244,67,54,0.4);
         }
         
         .download-btn {
@@ -421,26 +414,29 @@
         /* Status Message */
         .status {
             position: fixed;
-            bottom: 30px;
-            right: 30px;
-            padding: 15px 25px;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            padding: 14px 20px;
             border-radius: 50px;
             color: white;
             font-weight: 600;
             z-index: 1000;
-            animation: slideInRight 0.3s ease;
+            animation: slideInUp 0.3s ease;
             display: none;
             box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+            text-align: center;
+            font-size: 14px;
+        }
+        
+        @keyframes slideInUp {
+            from { transform: translateY(100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
         }
         
         .status.success { background: linear-gradient(135deg, #4caf50, #45a049); }
         .status.error { background: linear-gradient(135deg, #f44336, #d32f2f); }
         .status.info { background: linear-gradient(135deg, #2196f3, #1976d2); }
-        
-        @keyframes slideInRight {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
         
         /* Loading Overlay */
         .loading-overlay {
@@ -462,8 +458,8 @@
         }
         
         .spinner {
-            width: 60px;
-            height: 60px;
+            width: 50px;
+            height: 50px;
             border: 4px solid rgba(255,255,255,0.2);
             border-top: 4px solid #667eea;
             border-radius: 50%;
@@ -477,22 +473,22 @@
         
         .loading-text {
             color: white;
-            margin-top: 20px;
-            font-size: 18px;
+            margin-top: 15px;
+            font-size: 16px;
             font-weight: 500;
         }
         
-        /* New Uploaded File Info Bar */
+        /* Uploaded File Info Bar */
         .uploaded-file-bar {
             background: linear-gradient(135deg, #667eea, #764ba2);
             border-radius: 60px;
-            padding: 12px 25px;
+            padding: 12px 20px;
             margin-bottom: 25px;
             display: none;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 15px;
+            gap: 12px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
         
@@ -502,57 +498,211 @@
         }
         
         @keyframes slideDown {
-            from {
-                opacity: 0;
-                transform: translateY(-20px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
         .file-info-text {
             color: white;
-            font-size: 14px;
+            font-size: 13px;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             flex-wrap: wrap;
+            word-break: break-all;
         }
         
         .file-name {
             font-weight: 700;
             background: rgba(255,255,255,0.2);
-            padding: 5px 12px;
+            padding: 4px 10px;
             border-radius: 30px;
+            font-size: 12px;
+            max-width: 200px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
         }
         
         .new-upload-btn {
             background: white;
             color: #667eea;
-            padding: 8px 20px;
+            padding: 8px 18px;
             border-radius: 40px;
             border: none;
             cursor: pointer;
             font-weight: 600;
-            font-size: 13px;
+            font-size: 12px;
             transition: all 0.3s;
         }
         
-        .new-upload-btn:hover {
-            transform: scale(1.05);
-            background: #f0f0f0;
+        .new-upload-btn:active {
+            transform: scale(0.95);
         }
         
-        /* Responsive */
+        /* Mobile Specific Styles */
         @media (max-width: 768px) {
-            .video-container-wrapper { padding: 15px; }
-            .upload-section { padding: 30px; }
-            .info-grid { grid-template-columns: repeat(2, 1fr); }
-            .timeline-handle { width: 22px; height: 70px; top: -10px; }
-            .time-input-group input { width: 100px; font-size: 14px; }
-            .uploaded-file-bar { flex-direction: column; text-align: center; }
+            .video-container-wrapper {
+                padding: 12px;
+            }
+            
+            .upload-section {
+                padding: 30px 20px;
+            }
+            
+            .upload-icon {
+                font-size: 60px;
+            }
+            
+            .upload-section h3 {
+                font-size: 22px;
+            }
+            
+            .upload-btn {
+                padding: 12px 30px;
+                font-size: 14px;
+            }
+            
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .info-card {
+                padding: 12px;
+            }
+            
+            .info-value {
+                font-size: 13px;
+            }
+            
+            .info-label {
+                font-size: 9px;
+            }
+            
+            .timeline {
+                height: 50px;
+            }
+            
+            .timeline-handle {
+                width: 28px;
+                height: 74px;
+                top: -12px;
+            }
+            
+            .timeline-handle.start::before,
+            .timeline-handle.end::before {
+                font-size: 12px;
+            }
+            
+            .time-inputs {
+                gap: 8px;
+            }
+            
+            .time-input-group input {
+                font-size: 12px;
+                padding: 8px 4px;
+                min-width: 65px;
+            }
+            
+            .time-input-group label {
+                font-size: 9px;
+            }
+            
+            .control-btn {
+                padding: 8px 16px;
+                font-size: 12px;
+                min-width: 65px;
+            }
+            
+            .trim-btn {
+                padding: 12px 20px;
+                font-size: 13px;
+                min-width: 120px;
+            }
+            
+            .player-controls {
+                gap: 8px;
+            }
+            
+            .file-name {
+                max-width: 150px;
+                font-size: 11px;
+            }
+            
+            .file-info-text {
+                font-size: 11px;
+            }
+            
+            .status {
+                left: 15px;
+                right: 15px;
+                bottom: 15px;
+                padding: 12px 18px;
+                font-size: 13px;
+            }
+        }
+        
+        /* Small phones */
+        @media (max-width: 480px) {
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-inputs {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .time-input-group {
+                min-width: calc(50% - 8px);
+            }
+            
+            .trim-actions {
+                flex-direction: column;
+            }
+            
+            .trim-btn {
+                width: 100%;
+            }
+            
+            .player-controls {
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+            
+            .control-btn {
+                flex: 1;
+                text-align: center;
+            }
+            
+            .uploaded-file-bar {
+                flex-direction: column;
+                text-align: center;
+                border-radius: 20px;
+            }
+            
+            .file-info-text {
+                justify-content: center;
+            }
+            
+            .file-name {
+                max-width: none;
+                white-space: normal;
+                word-break: break-all;
+            }
+        }
+        
+        /* Touch-friendly adjustments */
+        @media (hover: none) and (pointer: coarse) {
+            .timeline-handle {
+                width: 36px;
+                height: 80px;
+            }
+            
+            .control-btn, .trim-btn, .upload-btn, .new-upload-btn {
+                -webkit-tap-highlight-color: transparent;
+            }
         }
     </style>
 </head>
@@ -569,14 +719,14 @@
     <div class="upload-section" id="uploadSection">
         <div class="upload-icon">📹</div>
         <h3>Upload MP4 Video</h3>
-        <p>Drag & drop or click to upload (Max: 500MB)</p>
+        <p>Tap or drag & drop to upload (Max: 500MB)</p>
         <p style="font-size: 12px; color: #999;">Supported: MP4 (H.264/H.265)</p>
         
         <label for="videoInput" class="upload-btn" style="display: inline-block; cursor: pointer;">Choose MP4 File</label>
         <input type="file" id="videoInput" name="videoFile" accept="video/mp4" style="display: none;">
     </div>
     
-    <!-- Uploaded File Info Bar (appears after upload) -->
+    <!-- Uploaded File Info Bar -->
     <div class="uploaded-file-bar" id="uploadedFileBar">
         <div class="file-info-text">
             <span>✅ Uploaded:</span>
@@ -594,12 +744,12 @@
     
     <!-- Video Player Section -->
     <div class="video-player-section" id="videoPlayerSection">
-        <video id="videoPlayer" controls></video>
+        <video id="videoPlayer" controls playsinline></video>
         <div class="player-controls">
             <button type="button" class="control-btn" onclick="playVideo()">▶ Play</button>
             <button type="button" class="control-btn" onclick="pauseVideo()">⏸ Pause</button>
             <button type="button" class="control-btn" onclick="resetVideo()">🔄 Reset</button>
-            <button type="button" class="control-btn" onclick="previewCut()">🎨 Preview Cut</button>
+            <button type="button" class="control-btn" onclick="previewCut()">🎨 Preview</button>
         </div>
     </div>
     
@@ -607,10 +757,14 @@
     <div class="timeline-section" id="timelineSection">
         <div class="info-title">✂️ Trim MP4 Video</div>
         <div class="timeline-wrapper">
-            <div class="timeline" id="timeline" onclick="seekToPosition(event)">
+            <div class="timeline" id="timeline" onclick="seekToPosition(event)" ontouchstart="seekToPositionTouch(event)">
                 <div class="timeline-progress" id="timelineProgress"></div>
-                <div class="timeline-handle start" id="startHandle" onmousedown="startDragStart(event)"></div>
-                <div class="timeline-handle end" id="endHandle" onmousedown="startDragEnd(event)"></div>
+                <div class="timeline-handle start" id="startHandle" 
+                     onmousedown="startDragStart(event)" 
+                     ontouchstart="startDragStartTouch(event)"></div>
+                <div class="timeline-handle end" id="endHandle" 
+                     onmousedown="startDragEnd(event)" 
+                     ontouchstart="startDragEndTouch(event)"></div>
             </div>
             <div class="timeline-markers">
                 <span>00:00</span>
@@ -621,26 +775,26 @@
         
         <div class="time-inputs">
             <div class="time-input-group">
-                <label for="startTime">🎚️ Start Time</label>
+                <label for="startTime">🎚️ Start</label>
                 <input type="text" id="startTime" readonly>
             </div>
             <div class="time-input-group">
-                <label for="currentTime">⏵ Current Time</label>
+                <label for="currentTime">⏵ Current</label>
                 <input type="text" id="currentTime" readonly>
             </div>
             <div class="time-input-group">
-                <label for="endTime">⏹️ End Time</label>
+                <label for="endTime">⏹️ End</label>
                 <input type="text" id="endTime" readonly>
             </div>
             <div class="time-input-group">
-                <label for="selectedDuration">⏱️ Selected Duration</label>
+                <label for="selectedDuration">⏱️ Duration</label>
                 <input type="text" id="selectedDuration" readonly>
             </div>
         </div>
         
         <div class="trim-actions" id="trimActions">
             <button type="button" class="trim-btn" onclick="trimVideo()">✂️ EXTRACT MP4</button>
-            <button type="button" class="trim-btn clear-btn" onclick="clearSession()">🗑️ Clear Session</button>
+            <button type="button" class="trim-btn clear-btn" onclick="clearSession()">🗑️ Clear</button>
         </div>
     </div>
 </div>
@@ -714,6 +868,7 @@
     var endHandle = document.getElementById('endHandle');
     var timeline = document.getElementById('timeline');
     
+    // Mouse events
     startHandle.onmousedown = function(e) {
         isDraggingStart = true;
         e.preventDefault();
@@ -723,6 +878,48 @@
         isDraggingEnd = true;
         e.preventDefault();
     };
+    
+    // Touch events for mobile
+    function startDragStartTouch(e) {
+        isDraggingStart = true;
+        e.preventDefault();
+        var touch = e.touches[0];
+        onTouchMove(touch);
+    }
+    
+    function startDragEndTouch(e) {
+        isDraggingEnd = true;
+        e.preventDefault();
+        var touch = e.touches[0];
+        onTouchMove(touch);
+    }
+    
+    function onTouchMove(touch) {
+        if (!currentVideoInfo) return;
+        var rect = timeline.getBoundingClientRect();
+        var percent = ((touch.clientX - rect.left) / rect.width) * 100;
+        percent = Math.max(0, Math.min(100, percent));
+        
+        if (isDraggingStart) {
+            percent = Math.max(0, Math.min(percent, currentEndPercent - 5));
+            currentStartPercent = percent;
+            updateHandles();
+            updateTimeInputs();
+        } else if (isDraggingEnd) {
+            percent = Math.max(currentStartPercent + 5, Math.min(100, percent));
+            currentEndPercent = percent;
+            updateHandles();
+            updateTimeInputs();
+        }
+    }
+    
+    document.addEventListener('touchmove', function(e) {
+        if (isDraggingStart || isDraggingEnd) {
+            e.preventDefault();
+            var touch = e.touches[0];
+            onTouchMove(touch);
+        }
+    });
     
     document.onmousemove = function(e) {
         if (!currentVideoInfo) return;
@@ -748,12 +945,26 @@
         isDraggingEnd = false;
     };
     
+    document.addEventListener('touchend', function() {
+        isDraggingStart = false;
+        isDraggingEnd = false;
+    });
+    
     timeline.onclick = function(e) {
         if (!currentVideoInfo) return;
         var rect = timeline.getBoundingClientRect();
         var percent = (e.clientX - rect.left) / rect.width;
         videoPlayer.currentTime = percent * currentVideoInfo.duration;
     };
+    
+    function seekToPositionTouch(e) {
+        if (!currentVideoInfo) return;
+        e.preventDefault();
+        var touch = e.touches[0];
+        var rect = timeline.getBoundingClientRect();
+        var percent = (touch.clientX - rect.left) / rect.width;
+        videoPlayer.currentTime = percent * currentVideoInfo.duration;
+    }
     
     function seekToPosition(event) {
         if (!currentVideoInfo) return;
@@ -800,7 +1011,6 @@
                 currentVideoInfo = result.data;
                 currentFile = file;
                 
-                // Hide upload section, show file bar
                 uploadSection.classList.add('hidden');
                 uploadedFileNameSpan.textContent = file.name;
                 uploadedFileSizeSpan.textContent = formatFileSize(file.size);
