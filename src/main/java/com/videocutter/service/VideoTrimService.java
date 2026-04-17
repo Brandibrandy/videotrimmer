@@ -14,21 +14,22 @@ public class VideoTrimService {
             System.out.println("Input file path: " + inputFile.getAbsolutePath());
             System.out.println("Input file size: " + inputFile.length());
             System.out.println("Output file path: " + outputFile.getAbsolutePath());
-            System.out.println("Start time: " + startTime);
-            System.out.println("End time: " + endTime);
             
-            // Check if FFmpeg is available
-            System.out.println("Checking for FFmpeg...");
-            try {
-                ProcessBuilder checkPb = new ProcessBuilder("which", "ffmpeg");
-                Process checkProcess = checkPb.start();
-                BufferedReader checkReader = new BufferedReader(new InputStreamReader(checkProcess.getInputStream()));
-                String ffmpegPath = checkReader.readLine();
-                System.out.println("FFmpeg found at: " + ffmpegPath);
-                checkProcess.waitFor();
-            } catch (Exception e) {
-                System.err.println("FFmpeg check failed: " + e.getMessage());
+            // CRITICAL: Ensure output directory exists
+            File outputDir = outputFile.getParentFile();
+            if (outputDir != null && !outputDir.exists()) {
+                System.out.println("Creating output directory: " + outputDir.getAbsolutePath());
+                outputDir.mkdirs();
             }
+            
+            // Also ensure the temp directory for video_uploads exists
+            File videoUploadsDir = new File(System.getProperty("java.io.tmpdir"), "video_uploads");
+            if (!videoUploadsDir.exists()) {
+                System.out.println("Creating video_uploads directory: " + videoUploadsDir.getAbsolutePath());
+                videoUploadsDir.mkdirs();
+            }
+            
+            System.out.println("Output directory writable: " + outputDir.canWrite());
             
             double duration = endTime - startTime;
             System.out.println("Duration to trim: " + duration);
@@ -39,16 +40,14 @@ public class VideoTrimService {
             System.out.println("Formatted start: " + startTimeFormatted);
             System.out.println("Formatted duration: " + durationFormatted);
             
+            // Use simpler FFmpeg command for testing
             String[] cmd = {
                 "ffmpeg",
                 "-i", inputFile.getAbsolutePath(),
                 "-ss", startTimeFormatted,
                 "-t", durationFormatted,
-                "-c:v", "libx264",
-                "-c:a", "aac",
-                "-preset", "fast",
-                "-crf", "23",
-                "-movflags", "+faststart",
+                "-c:v", "copy",
+                "-c:a", "copy",
                 "-y",
                 outputFile.getAbsolutePath()
             };
@@ -59,11 +58,24 @@ public class VideoTrimService {
             processBuilder.redirectErrorStream(true);
             Process process = processBuilder.start();
             
-            // Read and print all output
+            // Read output with timeout handling
             BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
             String line;
+            long startTimeMs = System.currentTimeMillis();
+            long timeoutMs = 120000; // 2 minutes timeout
+            
             while ((line = reader.readLine()) != null) {
                 System.out.println("FFmpeg: " + line);
+                // Check if FFmpeg is making progress
+                if (line.contains("frame=") && !line.contains("frame=    0")) {
+                    System.out.println("FFmpeg is making progress...");
+                }
+                // Check for timeout
+                if (System.currentTimeMillis() - startTimeMs > timeoutMs) {
+                    System.out.println("FFmpeg timeout after " + timeoutMs + "ms");
+                    process.destroy();
+                    return false;
+                }
             }
             
             int exitCode = process.waitFor();
@@ -86,76 +98,6 @@ public class VideoTrimService {
             e.printStackTrace();
             return false;
         }
-    }
-    
-    // Fast trim (without re-encoding) - less accurate but faster
-    public boolean trimVideoFast(File inputFile, File outputFile, double startTime, double endTime) {
-        try {
-            String startTimeFormatted = formatTime(startTime);
-            String endTimeFormatted = formatTime(endTime);
-            
-            String[] cmd = {
-                "ffmpeg",
-                "-i", inputFile.getAbsolutePath(),
-                "-ss", startTimeFormatted,
-                "-to", endTimeFormatted,
-                "-c", "copy",
-                "-y",
-                outputFile.getAbsolutePath()
-            };
-            
-            System.out.println("Fast trim command: " + String.join(" ", cmd));
-            
-            ProcessBuilder processBuilder = new ProcessBuilder(cmd);
-            processBuilder.redirectErrorStream(true);
-            Process process = processBuilder.start();
-            
-            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
-            String line;
-            while ((line = reader.readLine()) != null) {
-                System.out.println("FFmpeg: " + line);
-            }
-            
-            int exitCode = process.waitFor();
-            System.out.println("FFmpeg exit code: " + exitCode);
-            
-            return exitCode == 0 && outputFile.exists() && outputFile.length() > 0;
-            
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
-    }
-    
-    // Get trimmed video preview
-    public File getPreviewSegment(File inputFile, String sessionId, double startTime, double previewDuration) throws Exception {
-        File sessionDir = new File(System.getProperty("catalina.base") + File.separator + "temp" + File.separator + "video_uploads", sessionId);
-        File previewFile = new File(sessionDir, "preview_" + System.currentTimeMillis() + ".mp4");
-        
-        String startFormatted = formatTime(startTime);
-        String durationFormatted = formatTime(previewDuration);
-        
-        String[] cmd = {
-            "ffmpeg",
-            "-i", inputFile.getAbsolutePath(),
-            "-ss", startFormatted,
-            "-t", durationFormatted,
-            "-c:v", "libx264",
-            "-c:a", "aac",
-            "-preset", "ultrafast",
-            "-crf", "30",
-            "-y",
-            previewFile.getAbsolutePath()
-        };
-        
-        ProcessBuilder processBuilder = new ProcessBuilder(cmd);
-        Process process = processBuilder.start();
-        int exitCode = process.waitFor();
-        
-        if (exitCode == 0 && previewFile.exists()) {
-            return previewFile;
-        }
-        return null;
     }
     
     // Format time in seconds to HH:MM:SS.milliseconds
