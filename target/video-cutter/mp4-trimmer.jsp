@@ -227,51 +227,51 @@
 <script>
 // <![CDATA[
     // Get base URL for API calls
-    const baseUrl = window.location.origin + '${pageContext.request.contextPath}';
+    var baseUrl = window.location.origin;
     
     // Global variables
-    let currentVideoInfo = null;
-    let currentFile = null;
-    let videoBlobUrl = null;
-    let isDraggingStart = false;
-    let isDraggingEnd = false;
-    let currentStartPercent = 0;
-    let currentEndPercent = 100;
+    var currentVideoInfo = null;
+    var currentFile = null;
+    var videoBlobUrl = null;
+    var isDraggingStart = false;
+    var isDraggingEnd = false;
+    var currentStartPercent = 0;
+    var currentEndPercent = 100;
     
     // DOM Elements
-    const videoInput = document.getElementById('videoInput');
-    const uploadArea = document.getElementById('uploadArea');
-    const videoPlayer = document.getElementById('videoPlayer');
+    var videoInput = document.getElementById('videoInput');
+    var uploadArea = document.getElementById('uploadArea');
+    var videoPlayer = document.getElementById('videoPlayer');
     
-    // Set up file input listener - PROPER EVENT HANDLER
+    // Set up file input listener
     videoInput.addEventListener('change', function(event) {
-        const file = event.target.files[0];
+        var file = event.target.files[0];
         if (file) {
             uploadFile(file);
         }
     });
     
     // Drag and drop handlers
-    uploadArea.addEventListener('dragover', (e) => {
+    uploadArea.addEventListener('dragover', function(e) {
         e.preventDefault();
         uploadArea.classList.add('drag-over');
     });
     
-    uploadArea.addEventListener('dragleave', () => {
+    uploadArea.addEventListener('dragleave', function() {
         uploadArea.classList.remove('drag-over');
     });
     
-    uploadArea.addEventListener('drop', (e) => {
+    uploadArea.addEventListener('drop', function(e) {
         e.preventDefault();
         uploadArea.classList.remove('drag-over');
-        const files = e.dataTransfer.files;
+        var files = e.dataTransfer.files;
         if (files.length > 0) {
             uploadFile(files[0]);
         }
     });
     
     // Click on upload area triggers file input
-    uploadArea.addEventListener('click', () => {
+    uploadArea.addEventListener('click', function() {
         videoInput.click();
     });
     
@@ -291,9 +291,9 @@
     }
     
     function onMouseMove(event) {
-        const timeline = document.getElementById('timeline');
-        const rect = timeline.getBoundingClientRect();
-        let percent = ((event.clientX - rect.left) / rect.width) * 100;
+        var timeline = document.getElementById('timeline');
+        var rect = timeline.getBoundingClientRect();
+        var percent = ((event.clientX - rect.left) / rect.width) * 100;
         percent = Math.max(0, Math.min(100, percent));
         
         if (isDraggingStart) {
@@ -319,16 +319,15 @@
     // Seek to position on timeline click
     function seekToPosition(event) {
         if (!currentVideoInfo) return;
-        const timeline = document.getElementById('timeline');
-        const rect = timeline.getBoundingClientRect();
-        const percent = (event.clientX - rect.left) / rect.width;
-        const time = percent * currentVideoInfo.duration;
+        var timeline = document.getElementById('timeline');
+        var rect = timeline.getBoundingClientRect();
+        var percent = (event.clientX - rect.left) / rect.width;
+        var time = percent * currentVideoInfo.duration;
         videoPlayer.currentTime = time;
     }
     
     // Upload file function
     async function uploadFile(file) {
-        // Validate MP4 format
         if (!file.type.includes('mp4') && !file.name.toLowerCase().endsWith('.mp4')) {
             showStatus('Please upload a valid MP4 file', 'error');
             return;
@@ -341,20 +340,20 @@
         
         showLoading(true);
         
-        const formData = new FormData();
+        var formData = new FormData();
         formData.append('videoFile', file);
         
         try {
-            console.log('Uploading to:', baseUrl + '/api/upload');
+            console.log('Uploading to: /api/upload');
             
-            const response = await fetch(baseUrl + '/api/upload', {
+            var response = await fetch('/api/upload', {
                 method: 'POST',
                 body: formData
             });
             
             console.log('Response status:', response.status);
             
-            const result = await response.json();
+            var result = await response.json();
             console.log('Response data:', result);
             
             if (result.success) {
@@ -374,17 +373,17 @@
         }
     }
     
-    // Display video information
+    // Display video information - NO TEMPLATE LITERALS
     function displayVideoInfo(info) {
-        const infoGrid = document.getElementById('infoGrid');
-        infoGrid.innerHTML = `
-            <div class="info-card"><div class="info-label">Filename</div><div class="info-value">${escapeHtml(info.fileName)}</div></div>
-            <div class="info-card"><div class="info-label">Duration</div><div class="info-value">${formatDuration(info.duration)}</div></div>
-            <div class="info-card"><div class="info-label">Resolution</div><div class="info-value">${info.width || '?'}x${info.height || '?'}</div></div>
-            <div class="info-card"><div class="info-label">File Size</div><div class="info-value">${formatFileSize(info.fileSize)}</div></div>
-            <div class="info-card"><div class="info-label">Format</div><div class="info-value">${info.format || 'MP4'}</div></div>
-            <div class="info-card"><div class="info-label">Codec</div><div class="info-value">${info.videoCodec || 'H.264'}</div></div>
-        `;
+        var infoGrid = document.getElementById('infoGrid');
+        var html = '';
+        html += '<div class="info-card"><div class="info-label">Filename</div><div class="info-value">' + escapeHtml(info.fileName) + '</div></div>';
+        html += '<div class="info-card"><div class="info-label">Duration</div><div class="info-value">' + formatDuration(info.duration) + '</div></div>';
+        html += '<div class="info-card"><div class="info-label">Resolution</div><div class="info-value">' + (info.width || '?') + 'x' + (info.height || '?') + '</div></div>';
+        html += '<div class="info-card"><div class="info-label">File Size</div><div class="info-value">' + formatFileSize(info.fileSize) + '</div></div>';
+        html += '<div class="info-card"><div class="info-label">Format</div><div class="info-value">' + (info.format || 'MP4') + '</div></div>';
+        html += '<div class="info-card"><div class="info-label">Codec</div><div class="info-value">' + (info.videoCodec || 'H.264') + '</div></div>';
+        infoGrid.innerHTML = html;
         
         document.getElementById('infoPanel').classList.add('show');
         document.getElementById('endMarker').textContent = formatDuration(info.duration);
@@ -403,12 +402,12 @@
         videoBlobUrl = URL.createObjectURL(file);
         videoPlayer.src = videoBlobUrl;
         
-        videoPlayer.addEventListener('loadedmetadata', () => {
+        videoPlayer.addEventListener('loadedmetadata', function() {
             document.getElementById('videoContainer').classList.add('show');
             document.getElementById('timelineContainer').classList.add('show');
         });
         
-        videoPlayer.addEventListener('timeupdate', () => {
+        videoPlayer.addEventListener('timeupdate', function() {
             document.getElementById('currentTime').value = formatDuration(videoPlayer.currentTime);
             updateTimelineProgress();
         });
@@ -416,7 +415,7 @@
     
     function updateTimelineProgress() {
         if (!videoPlayer.duration) return;
-        const percent = (videoPlayer.currentTime / videoPlayer.duration) * 100;
+        var percent = (videoPlayer.currentTime / videoPlayer.duration) * 100;
         document.getElementById('timelineProgress').style.width = percent + '%';
     }
     
@@ -427,10 +426,10 @@
     
     function updateTimeInputs() {
         if (!currentVideoInfo) return;
-        const duration = currentVideoInfo.duration;
-        const startTime = (currentStartPercent / 100) * duration;
-        const endTime = (currentEndPercent / 100) * duration;
-        const selectedDur = endTime - startTime;
+        var duration = currentVideoInfo.duration;
+        var startTime = (currentStartPercent / 100) * duration;
+        var endTime = (currentEndPercent / 100) * duration;
+        var selectedDur = endTime - startTime;
         
         document.getElementById('startTime').value = formatDuration(startTime);
         document.getElementById('endTime').value = formatDuration(endTime);
@@ -443,11 +442,11 @@
     
     function previewCut() {
         if (!currentVideoInfo) { showStatus('Please upload a video first', 'error'); return; }
-        const startTime = (currentStartPercent / 100) * currentVideoInfo.duration;
-        const endTime = (currentEndPercent / 100) * currentVideoInfo.duration;
+        var startTime = (currentStartPercent / 100) * currentVideoInfo.duration;
+        var endTime = (currentEndPercent / 100) * currentVideoInfo.duration;
         videoPlayer.currentTime = startTime;
         videoPlayer.play();
-        const checkInterval = setInterval(() => {
+        var checkInterval = setInterval(function() {
             if (videoPlayer.currentTime >= endTime) {
                 videoPlayer.pause();
                 clearInterval(checkInterval);
@@ -458,8 +457,8 @@
     async function trimVideo() {
         if (!currentVideoInfo) { showStatus('Please upload a video first', 'error'); return; }
         
-        const startTime = (currentStartPercent / 100) * currentVideoInfo.duration;
-        const endTime = (currentEndPercent / 100) * currentVideoInfo.duration;
+        var startTime = (currentStartPercent / 100) * currentVideoInfo.duration;
+        var endTime = (currentEndPercent / 100) * currentVideoInfo.duration;
         
         if (endTime - startTime < 0.5) {
             showStatus('Selected segment too short. Minimum 0.5 seconds.', 'error');
@@ -468,13 +467,13 @@
         
         showLoading(true);
         
-        const formData = new FormData();
+        var formData = new FormData();
         formData.append('startTime', startTime);
         formData.append('endTime', endTime);
         
         try {
-            const response = await fetch(baseUrl + '/api/trim', { method: 'POST', body: formData });
-            const result = await response.json();
+            var response = await fetch('/api/trim', { method: 'POST', body: formData });
+            var result = await response.json();
             
             if (result.success) {
                 showStatus('MP4 trimmed successfully! Click download to save.', 'success');
@@ -490,13 +489,13 @@
     }
     
     function showDownloadButton() {
-        const trimActions = document.getElementById('trimActions');
+        var trimActions = document.getElementById('trimActions');
         if (!document.getElementById('downloadBtn')) {
-            const downloadBtn = document.createElement('button');
+            var downloadBtn = document.createElement('button');
             downloadBtn.id = 'downloadBtn';
             downloadBtn.className = 'trim-btn download-btn';
-            downloadBtn.innerHTML = '📥 DOWNLOAD TRIMMED MP4';
-            downloadBtn.onclick = () => { window.location.href = baseUrl + '/api/download'; };
+            downloadBtn.innerHTML = 'DOWNLOAD TRIMMED MP4';
+            downloadBtn.onclick = function() { window.location.href = '/api/download'; };
             trimActions.appendChild(downloadBtn);
         }
     }
@@ -504,13 +503,13 @@
     async function clearSession() {
         showLoading(true);
         try {
-            await fetch(baseUrl + '/api/clear', { method: 'POST' });
+            await fetch('/api/clear', { method: 'POST' });
             currentVideoInfo = null;
             videoPlayer.src = '';
             document.getElementById('videoContainer').classList.remove('show');
             document.getElementById('timelineContainer').classList.remove('show');
             document.getElementById('infoPanel').classList.remove('show');
-            const btn = document.getElementById('downloadBtn');
+            var btn = document.getElementById('downloadBtn');
             if (btn) btn.remove();
             videoInput.value = '';
             currentStartPercent = 0;
@@ -527,8 +526,8 @@
     
     function formatDuration(seconds) {
         if (isNaN(seconds)) return '00:00';
-        const mins = Math.floor(seconds / 60);
-        const secs = Math.floor(seconds % 60);
+        var mins = Math.floor(seconds / 60);
+        var secs = Math.floor(seconds % 60);
         return mins.toString().padStart(2, '0') + ':' + secs.toString().padStart(2, '0');
     }
     
