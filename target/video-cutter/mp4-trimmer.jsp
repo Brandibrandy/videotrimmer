@@ -225,6 +225,7 @@
 </div>
 
 <script>
+// <![CDATA[
     // Get base URL for API calls
     const baseUrl = window.location.origin + '${pageContext.request.contextPath}';
     
@@ -528,7 +529,7 @@
         if (isNaN(seconds)) return '00:00';
         const mins = Math.floor(seconds / 60);
         const secs = Math.floor(seconds % 60);
-        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        return mins.toString().padStart(2, '0') + ':' + secs.toString().padStart(2, '0');
     }
     
     function formatFileSize(bytes) {
@@ -538,21 +539,28 @@
         return bytes + ' B';
     }
     
-    function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+    function escapeHtml(text) { 
+        var div = document.createElement('div'); 
+        div.textContent = text; 
+        return div.innerHTML; 
+    }
     
     function showStatus(message, type) {
-        const statusDiv = document.getElementById('status');
+        var statusDiv = document.getElementById('status');
         statusDiv.textContent = message;
-        statusDiv.className = `status ${type}`;
+        statusDiv.className = 'status ' + type;
         statusDiv.style.display = 'block';
-        setTimeout(() => { statusDiv.style.display = 'none'; }, 3000);
+        setTimeout(function() { 
+            statusDiv.style.display = 'none'; 
+        }, 3000);
     }
     
     function showLoading(show) {
-        const overlay = document.getElementById('loadingOverlay');
+        var overlay = document.getElementById('loadingOverlay');
         if (show) overlay.classList.add('show');
         else overlay.classList.remove('show');
     }
+// ]]>
 </script>
 </body>
 </html>
