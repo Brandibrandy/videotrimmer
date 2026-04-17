@@ -4,89 +4,64 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>MP4 Video Cutter - Trim MP4 Videos Online | Professional Video Trimmer</title>
-    <meta name="description" content="Free online MP4 video cutter. Trim, cut, and extract MP4 video segments with precise frame accuracy. No watermark, fast processing.">
-    
+    <title>MP4 Video Cutter - Trim MP4 Videos Online</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #333; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; }
         
-        .main-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 0; box-shadow: 0 2px 20px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-        .header-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-        .logo h2 { color: white; margin: 0; font-size: 1.8em; }
-        .logo p { color: rgba(255,255,255,0.8); font-size: 12px; }
+        .main-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 0; position: sticky; top: 0; z-index: 100; }
+        .header-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+        .logo h2 { color: white; }
         .nav-links { display: flex; list-style: none; gap: 20px; flex-wrap: wrap; }
-        .nav-links a { color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; transition: all 0.3s; font-weight: 500; }
-        .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+        .nav-links a { color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; }
+        .nav-links a.active { background: rgba(255,255,255,0.2); }
         
         .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
-        .format-badge { display: inline-block; background: #ff6b6b; color: white; padding: 8px 20px; border-radius: 30px; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+        .format-badge { display: inline-block; background: #ff6b6b; color: white; padding: 8px 20px; border-radius: 30px; margin-bottom: 20px; }
         
-        .upload-area { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 50px; text-align: center; border: 3px dashed #667eea; cursor: pointer; transition: all 0.3s ease; margin-bottom: 30px; }
-        .upload-area:hover, .upload-area.drag-over { border-color: #764ba2; background: rgba(255,255,255,1); transform: scale(1.01); }
+        .upload-area { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 50px; text-align: center; border: 3px dashed #667eea; cursor: pointer; margin-bottom: 30px; }
+        .upload-area:hover { border-color: #764ba2; }
         .upload-icon { font-size: 70px; margin-bottom: 20px; }
-        .upload-area h3 { color: #667eea; margin-bottom: 10px; font-size: 24px; }
-        .upload-area p { color: #666; margin-bottom: 20px; }
-        .upload-btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px 35px; border: none; border-radius: 30px; cursor: pointer; font-size: 16px; font-weight: 600; transition: transform 0.3s; }
-        .upload-btn:hover { transform: translateY(-2px); }
+        .upload-btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px 35px; border: none; border-radius: 30px; cursor: pointer; font-size: 16px; font-weight: 600; display: inline-block; }
         
         .info-panel, .video-container, .timeline-container { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 25px; margin-bottom: 30px; display: none; }
-        .info-panel.show, .video-container.show, .timeline-container.show { display: block; animation: fadeIn 0.5s ease; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        
-        .info-title { font-size: 1.3em; font-weight: 600; margin-bottom: 20px; color: #667eea; border-left: 4px solid #667eea; padding-left: 15px; }
+        .info-panel.show, .video-container.show, .timeline-container.show { display: block; }
         .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
         .info-card { background: #f8f9fa; padding: 15px; border-radius: 12px; text-align: center; }
-        .info-label { font-size: 11px; color: #999; text-transform: uppercase; margin-bottom: 8px; }
-        .info-value { font-size: 16px; font-weight: 600; color: #333; }
+        .info-label { font-size: 11px; color: #999; text-transform: uppercase; }
+        .info-value { font-size: 16px; font-weight: 600; }
         
         video { width: 100%; max-height: 500px; border-radius: 12px; background: black; }
         .player-controls, .trim-actions { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
-        .control-btn, .trim-btn { padding: 10px 25px; background: #667eea; color: white; border: none; border-radius: 30px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
-        .control-btn:hover, .trim-btn:hover { background: #764ba2; transform: translateY(-2px); }
+        .control-btn, .trim-btn { padding: 10px 25px; background: #667eea; color: white; border: none; border-radius: 30px; cursor: pointer; }
+        .control-btn:hover, .trim-btn:hover { background: #764ba2; }
         .clear-btn { background: #f44336; }
-        .clear-btn:hover { background: #d32f2f; }
-        .download-btn { background: #4caf50; }
         
-        .timeline-wrapper { position: relative; margin: 30px 0; }
-        .timeline { background: #e0e0e0; height: 60px; border-radius: 10px; position: relative; cursor: pointer; overflow: hidden; }
-        .timeline-progress { background: linear-gradient(90deg, #667eea, #764ba2); height: 100%; width: 0%; transition: width 0.1s linear; }
-        .timeline-handle { position: absolute; top: -10px; width: 24px; height: 80px; background: #667eea; border-radius: 12px; cursor: ew-resize; z-index: 10; box-shadow: 0 2px 15px rgba(0,0,0,0.2); }
+        .timeline { background: #e0e0e0; height: 60px; border-radius: 10px; position: relative; cursor: pointer; margin: 30px 0; }
+        .timeline-progress { background: linear-gradient(90deg, #667eea, #764ba2); height: 100%; width: 0%; }
+        .timeline-handle { position: absolute; top: -10px; width: 24px; height: 80px; border-radius: 12px; cursor: ew-resize; z-index: 10; }
         .timeline-handle.start { left: 0%; background: #4caf50; }
         .timeline-handle.end { right: 0%; background: #f44336; }
-        .timeline-handle.start::before { content: '◀'; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); color: white; font-size: 14px; }
-        .timeline-handle.end::before { content: '▶'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: white; font-size: 14px; }
-        .timeline-markers { display: flex; justify-content: space-between; margin-top: 15px; color: #666; font-size: 13px; }
+        .timeline-markers { display: flex; justify-content: space-between; margin-top: 15px; }
         
         .time-inputs { display: flex; gap: 20px; justify-content: center; margin: 25px 0; flex-wrap: wrap; }
         .time-input-group { display: flex; flex-direction: column; gap: 8px; text-align: center; }
-        .time-input-group label { font-weight: 600; color: #667eea; font-size: 12px; }
-        .time-input-group input { padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; width: 130px; text-align: center; background: #f8f9fa; }
+        .time-input-group input { padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; width: 130px; text-align: center; }
         
-        .status { position: fixed; bottom: 20px; right: 20px; padding: 15px 25px; border-radius: 12px; color: white; font-weight: 600; z-index: 1000; display: none; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
+        .status { position: fixed; bottom: 20px; right: 20px; padding: 15px 25px; border-radius: 12px; color: white; display: none; z-index: 1000; }
         .status.success { background: #4caf50; }
         .status.error { background: #f44336; }
         
-        .loading-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 2000; flex-direction: column; }
+        .loading-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 2000; }
         .loading-overlay.show { display: flex; }
         .spinner { width: 60px; height: 60px; border: 5px solid #f3f3f3; border-top: 5px solid #667eea; border-radius: 50%; animation: spin 1s linear infinite; }
         @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
         
         .main-footer { background: #2c3e50; color: white; padding: 40px 0 20px 0; margin-top: 50px; }
         .footer-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
-        .footer-section h4 { margin-bottom: 15px; color: #667eea; }
-        .footer-section p, .footer-section a { color: #bdc3c7; text-decoration: none; line-height: 1.8; }
-        .copyright { text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid #34495e; color: #bdc3c7; font-size: 14px; }
+        .copyright { text-align: center; padding-top: 30px; border-top: 1px solid #34495e; margin-top: 30px; }
         
-        @media (max-width: 768px) {
-            .container { padding: 15px; }
-            .upload-area { padding: 30px; }
-            .info-grid { grid-template-columns: repeat(2, 1fr); }
-            .timeline-handle { width: 18px; height: 70px; top: -8px; }
-            .time-input-group input { width: 100px; font-size: 14px; }
-            .header-container { flex-direction: column; text-align: center; }
-            .nav-links { justify-content: center; }
-        }
+        @media (max-width: 768px) { .upload-area { padding: 30px; } .info-grid { grid-template-columns: repeat(2, 1fr); } }
     </style>
 </head>
 <body>
@@ -94,10 +69,9 @@
 <header class="main-header">
     <div class="header-container">
         <div class="logo">
-            <a href="${pageContext.request.contextPath}/" style="text-decoration: none;">
+            <a href="${pageContext.request.contextPath}/" style="text-decoration: none; color: white;">
                 <h2>🎬 VideoCutter</h2>
             </a>
-            <p>Professional Video Trimmer</p>
         </div>
         <nav>
             <ul class="nav-links">
@@ -107,7 +81,6 @@
                 <li><a href="${pageContext.request.contextPath}/trim/avi">AVI</a></li>
                 <li><a href="${pageContext.request.contextPath}/trim/mkv">MKV</a></li>
                 <li><a href="${pageContext.request.contextPath}/trim/webm">WEBM</a></li>
-                <li><a href="${pageContext.request.contextPath}/about">About</a></li>
             </ul>
         </nav>
     </div>
@@ -122,69 +95,50 @@
     <div class="upload-area" id="uploadArea">
         <div class="upload-icon">📹</div>
         <h3>Upload MP4 Video</h3>
-        <p>Drag & drop or click to upload (Max: 500MB)</p>
+        <p>Click to upload (Max: 500MB)</p>
         <p style="font-size: 12px; color: #999;">Supported: MP4 (H.264/H.265)</p>
-        
-        <!-- Label properly associated with input using 'for' attribute -->
-        <label for="videoInput" class="upload-btn" style="display: inline-block; cursor: pointer;">Choose MP4 File</label>
-        <input type="file" id="videoInput" name="videoFile" accept="video/mp4" style="display: none;">
+        <input type="file" id="videoInput" accept="video/mp4" style="display: none;">
+        <button class="upload-btn" id="uploadButton">Choose MP4 File</button>
     </div>
     
-    <!-- Video Info Panel -->
     <div class="info-panel" id="infoPanel">
-        <div class="info-title">📊 MP4 Video Information</div>
+        <div class="info-title">📊 Video Information</div>
         <div class="info-grid" id="infoGrid"></div>
     </div>
     
-    <!-- Video Player -->
     <div class="video-container" id="videoContainer">
         <video id="videoPlayer" controls></video>
         <div class="player-controls">
-            <button type="button" class="control-btn" onclick="playVideo()">▶ Play</button>
-            <button type="button" class="control-btn" onclick="pauseVideo()">⏸ Pause</button>
-            <button type="button" class="control-btn" onclick="resetVideo()">🔄 Reset</button>
-            <button type="button" class="control-btn" onclick="previewCut()">🎨 Preview Cut</button>
+            <button class="control-btn" onclick="playVideo()">▶ Play</button>
+            <button class="control-btn" onclick="pauseVideo()">⏸ Pause</button>
+            <button class="control-btn" onclick="resetVideo()">🔄 Reset</button>
+            <button class="control-btn" onclick="previewCut()">🎨 Preview Cut</button>
         </div>
     </div>
     
-    <!-- Timeline Editor -->
     <div class="timeline-container" id="timelineContainer">
-        <div class="info-title">✂️ Trim MP4 Video</div>
-        <div class="timeline-wrapper">
-            <div class="timeline" id="timeline" onclick="seekToPosition(event)">
-                <div class="timeline-progress" id="timelineProgress"></div>
-                <div class="timeline-handle start" id="startHandle" onmousedown="startDragStart(event)"></div>
-                <div class="timeline-handle end" id="endHandle" onmousedown="startDragEnd(event)"></div>
-            </div>
-            <div class="timeline-markers">
-                <span>00:00</span>
-                <span id="midMarker">00:00</span>
-                <span id="endMarker">00:00</span>
-            </div>
+        <div class="info-title">✂️ Trim Video</div>
+        <div class="timeline" id="timeline" onclick="seekToPosition(event)">
+            <div class="timeline-progress" id="timelineProgress"></div>
+            <div class="timeline-handle start" id="startHandle" onmousedown="startDragStart(event)"></div>
+            <div class="timeline-handle end" id="endHandle" onmousedown="startDragEnd(event)"></div>
+        </div>
+        <div class="timeline-markers">
+            <span>00:00</span>
+            <span id="midMarker">00:00</span>
+            <span id="endMarker">00:00</span>
         </div>
         
         <div class="time-inputs">
-            <div class="time-input-group">
-                <label for="startTime">🎚️ Start Time</label>
-                <input type="text" id="startTime" readonly>
-            </div>
-            <div class="time-input-group">
-                <label for="currentTime">⏵ Current Time</label>
-                <input type="text" id="currentTime" readonly>
-            </div>
-            <div class="time-input-group">
-                <label for="endTime">⏹️ End Time</label>
-                <input type="text" id="endTime" readonly>
-            </div>
-            <div class="time-input-group">
-                <label for="selectedDuration">⏱️ Selected Duration</label>
-                <input type="text" id="selectedDuration" readonly>
-            </div>
+            <div class="time-input-group"><label>Start</label><input type="text" id="startTime" readonly></div>
+            <div class="time-input-group"><label>Current</label><input type="text" id="currentTime" readonly></div>
+            <div class="time-input-group"><label>End</label><input type="text" id="endTime" readonly></div>
+            <div class="time-input-group"><label>Duration</label><input type="text" id="selectedDuration" readonly></div>
         </div>
         
         <div class="trim-actions" id="trimActions">
-            <button type="button" class="trim-btn" onclick="trimVideo()">✂️ EXTRACT MP4</button>
-            <button type="button" class="trim-btn clear-btn" onclick="clearSession()">🗑️ Clear Session</button>
+            <button class="trim-btn" id="trimBtn">✂️ EXTRACT MP4</button>
+            <button class="trim-btn clear-btn" id="clearBtn">🗑️ Clear Session</button>
         </div>
     </div>
 </div>
@@ -193,28 +147,20 @@
     <div class="footer-container">
         <div class="footer-section">
             <h4>VideoCutter</h4>
-            <p>Professional online video trimming tool. Cut, trim, and extract video segments with precision.</p>
+            <p>Professional online video trimming tool.</p>
         </div>
         <div class="footer-section">
             <h4>Quick Links</h4>
-            <p><a href="${pageContext.request.contextPath}/">Home</a></p>
-            <p><a href="${pageContext.request.contextPath}/trim/mp4">MP4 Cutter</a></p>
-            <p><a href="${pageContext.request.contextPath}/about">About Us</a></p>
+            <p><a href="${pageContext.request.contextPath}/" style="color:#bdc3c7;">Home</a></p>
+            <p><a href="${pageContext.request.contextPath}/trim/mp4" style="color:#bdc3c7;">MP4 Cutter</a></p>
         </div>
         <div class="footer-section">
             <h4>Supported Formats</h4>
-            <p>✓ MP4 (H.264/H.265)</p>
-            <p>✓ MOV (QuickTime)</p>
-            <p>✓ AVI, MKV, WEBM</p>
-        </div>
-        <div class="footer-section">
-            <h4>Contact</h4>
-            <p>📧 support@videocutter.com</p>
-            <p>💬 24/7 Live Support</p>
+            <p>✓ MP4, MOV, AVI, MKV, WEBM</p>
         </div>
     </div>
     <div class="copyright">
-        <p>&copy; 2024 VideoCutter - Professional Video Trimming Tool. All rights reserved.</p>
+        <p>&copy; 2024 VideoCutter - Professional Video Trimming Tool</p>
     </div>
 </footer>
 
@@ -225,128 +171,56 @@
 </div>
 
 <script>
-    // Get base URL for API calls
-    const baseUrl = window.location.origin + '${pageContext.request.contextPath}';
+    // ============ SIMPLE WORKING UPLOAD ============
     
-    // Global variables
-    let currentVideoInfo = null;
-    let currentFile = null;
-    let videoBlobUrl = null;
-    let isDraggingStart = false;
-    let isDraggingEnd = false;
-    let currentStartPercent = 0;
-    let currentEndPercent = 100;
-    
-    // DOM Elements
+    // Get elements
+    const uploadBtn = document.getElementById('uploadButton');
     const videoInput = document.getElementById('videoInput');
     const uploadArea = document.getElementById('uploadArea');
     const videoPlayer = document.getElementById('videoPlayer');
+    const statusDiv = document.getElementById('status');
+    const loadingOverlay = document.getElementById('loadingOverlay');
     
-    // Set up file input listener - PROPER EVENT HANDLER
-    videoInput.addEventListener('change', function(event) {
+    // When button is clicked, trigger file input
+    uploadBtn.onclick = function() {
+        console.log('Upload button clicked');
+        videoInput.click();
+    };
+    
+    // When area is clicked, trigger file input
+    uploadArea.onclick = function() {
+        console.log('Upload area clicked');
+        videoInput.click();
+    };
+    
+    // When file is selected - THIS IS THE KEY FUNCTION
+    videoInput.onchange = function(event) {
+        console.log('File selected!');
         const file = event.target.files[0];
         if (file) {
+            console.log('File name:', file.name);
+            console.log('File size:', file.size);
             uploadFile(file);
+        } else {
+            console.log('No file selected');
         }
-    });
+    };
     
-    // Drag and drop handlers
-    uploadArea.addEventListener('dragover', (e) => {
-        e.preventDefault();
-        uploadArea.classList.add('drag-over');
-    });
-    
-    uploadArea.addEventListener('dragleave', () => {
-        uploadArea.classList.remove('drag-over');
-    });
-    
-    uploadArea.addEventListener('drop', (e) => {
-        e.preventDefault();
-        uploadArea.classList.remove('drag-over');
-        const files = e.dataTransfer.files;
-        if (files.length > 0) {
-            uploadFile(files[0]);
-        }
-    });
-    
-    // Click on upload area triggers file input
-    uploadArea.addEventListener('click', () => {
-        videoInput.click();
-    });
-    
-    // Drag handle functions
-    function startDragStart(event) {
-        isDraggingStart = true;
-        event.preventDefault();
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-    }
-    
-    function startDragEnd(event) {
-        isDraggingEnd = true;
-        event.preventDefault();
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-    }
-    
-    function onMouseMove(event) {
-        const timeline = document.getElementById('timeline');
-        const rect = timeline.getBoundingClientRect();
-        let percent = ((event.clientX - rect.left) / rect.width) * 100;
-        percent = Math.max(0, Math.min(100, percent));
-        
-        if (isDraggingStart) {
-            percent = Math.max(0, Math.min(percent, currentEndPercent - 5));
-            currentStartPercent = percent;
-            updateHandles();
-            updateTimeInputs();
-        } else if (isDraggingEnd) {
-            percent = Math.max(currentStartPercent + 5, Math.min(100, percent));
-            currentEndPercent = percent;
-            updateHandles();
-            updateTimeInputs();
-        }
-    }
-    
-    function onMouseUp() {
-        isDraggingStart = false;
-        isDraggingEnd = false;
-        document.removeEventListener('mousemove', onMouseMove);
-        document.removeEventListener('mouseup', onMouseUp);
-    }
-    
-    // Seek to position on timeline click
-    function seekToPosition(event) {
-        if (!currentVideoInfo) return;
-        const timeline = document.getElementById('timeline');
-        const rect = timeline.getBoundingClientRect();
-        const percent = (event.clientX - rect.left) / rect.width;
-        const time = percent * currentVideoInfo.duration;
-        videoPlayer.currentTime = time;
-    }
-    
-    // Upload file function
+    // Upload function
     async function uploadFile(file) {
-        // Validate MP4 format
-        if (!file.type.includes('mp4') && !file.name.toLowerCase().endsWith('.mp4')) {
-            showStatus('Please upload a valid MP4 file', 'error');
-            return;
-        }
+        console.log('uploadFile() called');
         
-        if (file.size > 500 * 1024 * 1024) {
-            showStatus('File too large. Maximum size is 500MB.', 'error');
-            return;
-        }
+        // Show loading
+        loadingOverlay.classList.add('show');
         
-        showLoading(true);
-        
+        // Create form data
         const formData = new FormData();
         formData.append('videoFile', file);
         
         try {
-            console.log('Uploading to:', baseUrl + '/api/upload');
+            console.log('Sending POST to /api/upload');
             
-            const response = await fetch(baseUrl + '/api/upload', {
+            const response = await fetch('/api/upload', {
                 method: 'POST',
                 body: formData
             });
@@ -354,26 +228,33 @@
             console.log('Response status:', response.status);
             
             const result = await response.json();
-            console.log('Response data:', result);
+            console.log('Response:', result);
             
             if (result.success) {
+                showStatus('✅ Upload successful!', 'success');
                 currentVideoInfo = result.data;
-                currentFile = file;
-                showStatus('MP4 uploaded successfully!', 'success');
                 displayVideoInfo(currentVideoInfo);
                 setupVideoPlayer(file);
             } else {
-                showStatus('Upload failed: ' + (result.error || 'Unknown error'), 'error');
+                showStatus('❌ Upload failed: ' + (result.error || 'Unknown error'), 'error');
             }
         } catch (error) {
             console.error('Upload error:', error);
-            showStatus('Upload error: ' + error.message, 'error');
+            showStatus('❌ Error: ' + error.message, 'error');
         } finally {
-            showLoading(false);
+            loadingOverlay.classList.remove('show');
         }
     }
     
-    // Display video information
+    // ============ REST OF THE FUNCTIONS ============
+    
+    let currentVideoInfo = null;
+    let videoBlobUrl = null;
+    let isDraggingStart = false;
+    let isDraggingEnd = false;
+    let currentStartPercent = 0;
+    let currentEndPercent = 100;
+    
     function displayVideoInfo(info) {
         const infoGrid = document.getElementById('infoGrid');
         infoGrid.innerHTML = `
@@ -382,35 +263,73 @@
             <div class="info-card"><div class="info-label">Resolution</div><div class="info-value">${info.width || '?'}x${info.height || '?'}</div></div>
             <div class="info-card"><div class="info-label">File Size</div><div class="info-value">${formatFileSize(info.fileSize)}</div></div>
             <div class="info-card"><div class="info-label">Format</div><div class="info-value">${info.format || 'MP4'}</div></div>
-            <div class="info-card"><div class="info-label">Codec</div><div class="info-value">${info.videoCodec || 'H.264'}</div></div>
         `;
-        
         document.getElementById('infoPanel').classList.add('show');
         document.getElementById('endMarker').textContent = formatDuration(info.duration);
         document.getElementById('midMarker').textContent = formatDuration(info.duration / 2);
         document.getElementById('endTime').value = formatDuration(info.duration);
-        
-        currentStartPercent = 0;
-        currentEndPercent = 100;
-        updateHandles();
-        updateTimeInputs();
     }
     
-    // Setup video player
     function setupVideoPlayer(file) {
         if (videoBlobUrl) URL.revokeObjectURL(videoBlobUrl);
         videoBlobUrl = URL.createObjectURL(file);
         videoPlayer.src = videoBlobUrl;
         
-        videoPlayer.addEventListener('loadedmetadata', () => {
+        videoPlayer.onloadedmetadata = function() {
             document.getElementById('videoContainer').classList.add('show');
             document.getElementById('timelineContainer').classList.add('show');
-        });
+            initializeTimeline();
+        };
         
-        videoPlayer.addEventListener('timeupdate', () => {
+        videoPlayer.ontimeupdate = function() {
             document.getElementById('currentTime').value = formatDuration(videoPlayer.currentTime);
             updateTimelineProgress();
-        });
+        };
+    }
+    
+    function initializeTimeline() {
+        const startHandle = document.getElementById('startHandle');
+        const endHandle = document.getElementById('endHandle');
+        const timeline = document.getElementById('timeline');
+        
+        startHandle.onmousedown = function(e) { isDraggingStart = true; e.preventDefault(); };
+        endHandle.onmousedown = function(e) { isDraggingEnd = true; e.preventDefault(); };
+        
+        document.onmousemove = function(e) {
+            if (isDraggingStart || isDraggingEnd) {
+                const rect = timeline.getBoundingClientRect();
+                let percent = ((e.clientX - rect.left) / rect.width) * 100;
+                percent = Math.max(0, Math.min(100, percent));
+                
+                if (isDraggingStart) {
+                    percent = Math.max(0, Math.min(percent, currentEndPercent - 5));
+                    currentStartPercent = percent;
+                } else if (isDraggingEnd) {
+                    percent = Math.max(currentStartPercent + 5, Math.min(100, percent));
+                    currentEndPercent = percent;
+                }
+                updateHandles();
+                updateTimeInputs();
+            }
+        };
+        
+        document.onmouseup = function() {
+            isDraggingStart = false;
+            isDraggingEnd = false;
+        };
+    }
+    
+    function seekToPosition(event) {
+        if (!currentVideoInfo) return;
+        const timeline = document.getElementById('timeline');
+        const rect = timeline.getBoundingClientRect();
+        const percent = (event.clientX - rect.left) / rect.width;
+        videoPlayer.currentTime = percent * currentVideoInfo.duration;
+    }
+    
+    function updateHandles() {
+        document.getElementById('startHandle').style.left = currentStartPercent + '%';
+        document.getElementById('endHandle').style.right = (100 - currentEndPercent) + '%';
     }
     
     function updateTimelineProgress() {
@@ -419,21 +338,12 @@
         document.getElementById('timelineProgress').style.width = percent + '%';
     }
     
-    function updateHandles() {
-        document.getElementById('startHandle').style.left = currentStartPercent + '%';
-        document.getElementById('endHandle').style.right = (100 - currentEndPercent) + '%';
-    }
-    
     function updateTimeInputs() {
         if (!currentVideoInfo) return;
         const duration = currentVideoInfo.duration;
-        const startTime = (currentStartPercent / 100) * duration;
-        const endTime = (currentEndPercent / 100) * duration;
-        const selectedDur = endTime - startTime;
-        
-        document.getElementById('startTime').value = formatDuration(startTime);
-        document.getElementById('endTime').value = formatDuration(endTime);
-        document.getElementById('selectedDuration').value = formatDuration(selectedDur);
+        document.getElementById('startTime').value = formatDuration((currentStartPercent / 100) * duration);
+        document.getElementById('endTime').value = formatDuration((currentEndPercent / 100) * duration);
+        document.getElementById('selectedDuration').value = formatDuration(((currentEndPercent - currentStartPercent) / 100) * duration);
     }
     
     function playVideo() { videoPlayer.play(); }
@@ -441,69 +351,67 @@
     function resetVideo() { videoPlayer.currentTime = 0; videoPlayer.play(); }
     
     function previewCut() {
-        if (!currentVideoInfo) { showStatus('Please upload a video first', 'error'); return; }
+        if (!currentVideoInfo) return;
         const startTime = (currentStartPercent / 100) * currentVideoInfo.duration;
         const endTime = (currentEndPercent / 100) * currentVideoInfo.duration;
         videoPlayer.currentTime = startTime;
         videoPlayer.play();
-        const checkInterval = setInterval(() => {
+        const interval = setInterval(() => {
             if (videoPlayer.currentTime >= endTime) {
                 videoPlayer.pause();
-                clearInterval(checkInterval);
+                clearInterval(interval);
             }
         }, 100);
     }
     
-    async function trimVideo() {
-        if (!currentVideoInfo) { showStatus('Please upload a video first', 'error'); return; }
+    document.getElementById('trimBtn').onclick = async function() {
+        if (!currentVideoInfo) {
+            showStatus('Please upload a video first', 'error');
+            return;
+        }
         
         const startTime = (currentStartPercent / 100) * currentVideoInfo.duration;
         const endTime = (currentEndPercent / 100) * currentVideoInfo.duration;
         
         if (endTime - startTime < 0.5) {
-            showStatus('Selected segment too short. Minimum 0.5 seconds.', 'error');
+            showStatus('Selected segment too short', 'error');
             return;
         }
         
-        showLoading(true);
+        loadingOverlay.classList.add('show');
         
         const formData = new FormData();
         formData.append('startTime', startTime);
         formData.append('endTime', endTime);
         
         try {
-            const response = await fetch(baseUrl + '/api/trim', { method: 'POST', body: formData });
+            const response = await fetch('/api/trim', { method: 'POST', body: formData });
             const result = await response.json();
-            
             if (result.success) {
-                showStatus('MP4 trimmed successfully! Click download to save.', 'success');
-                showDownloadButton();
+                showStatus('Trim successful!', 'success');
+                if (!document.getElementById('downloadBtn')) {
+                    const downloadBtn = document.createElement('button');
+                    downloadBtn.id = 'downloadBtn';
+                    downloadBtn.className = 'trim-btn';
+                    downloadBtn.style.background = '#4caf50';
+                    downloadBtn.innerHTML = '📥 DOWNLOAD';
+                    downloadBtn.onclick = () => { window.location.href = '/api/download'; };
+                    document.getElementById('trimActions').appendChild(downloadBtn);
+                }
             } else {
-                showStatus('Trim failed: ' + (result.error || 'Unknown error'), 'error');
+                showStatus('Trim failed', 'error');
             }
         } catch (error) {
-            showStatus('Trim error: ' + error.message, 'error');
+            showStatus('Error: ' + error.message, 'error');
         } finally {
-            showLoading(false);
+            loadingOverlay.classList.remove('show');
         }
-    }
+    };
     
-    function showDownloadButton() {
-        const trimActions = document.getElementById('trimActions');
-        if (!document.getElementById('downloadBtn')) {
-            const downloadBtn = document.createElement('button');
-            downloadBtn.id = 'downloadBtn';
-            downloadBtn.className = 'trim-btn download-btn';
-            downloadBtn.innerHTML = '📥 DOWNLOAD TRIMMED MP4';
-            downloadBtn.onclick = () => { window.location.href = baseUrl + '/api/download'; };
-            trimActions.appendChild(downloadBtn);
-        }
-    }
-    
-    async function clearSession() {
-        showLoading(true);
+    document.getElementById('clearBtn').onclick = async function() {
+        loadingOverlay.classList.add('show');
         try {
-            await fetch(baseUrl + '/api/clear', { method: 'POST' });
+            await fetch('/api/clear', { method: 'POST' });
             currentVideoInfo = null;
             videoPlayer.src = '';
             document.getElementById('videoContainer').classList.remove('show');
@@ -512,17 +420,13 @@
             const btn = document.getElementById('downloadBtn');
             if (btn) btn.remove();
             videoInput.value = '';
-            currentStartPercent = 0;
-            currentEndPercent = 100;
-            updateHandles();
-            updateTimeInputs();
-            showStatus('Session cleared successfully!', 'success');
+            showStatus('Session cleared', 'success');
         } catch (error) {
-            showStatus('Clear failed: ' + error.message, 'error');
+            showStatus('Clear failed', 'error');
         } finally {
-            showLoading(false);
+            loadingOverlay.classList.remove('show');
         }
-    }
+    };
     
     function formatDuration(seconds) {
         if (isNaN(seconds)) return '00:00';
@@ -541,17 +445,10 @@
     function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
     
     function showStatus(message, type) {
-        const statusDiv = document.getElementById('status');
         statusDiv.textContent = message;
         statusDiv.className = `status ${type}`;
         statusDiv.style.display = 'block';
         setTimeout(() => { statusDiv.style.display = 'none'; }, 3000);
-    }
-    
-    function showLoading(show) {
-        const overlay = document.getElementById('loadingOverlay');
-        if (show) overlay.classList.add('show');
-        else overlay.classList.remove('show');
     }
 </script>
 </body>
