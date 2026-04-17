@@ -899,39 +899,65 @@
         }, 100);
     }
     
-    async function trimVideo() {
-        if (!currentVideoInfo) { showStatus('Please upload a video first', 'error'); return; }
-        
-        var startTime = (currentStartPercent / 100) * currentVideoInfo.duration;
-        var endTime = (currentEndPercent / 100) * currentVideoInfo.duration;
-        
-        if (endTime - startTime < 0.5) {
-            showStatus('Selected segment too short. Minimum 0.5 seconds.', 'error');
-            return;
-        }
-        
-        showLoading(true);
-        
-        var formData = new FormData();
-        formData.append('startTime', startTime);
-        formData.append('endTime', endTime);
-        
-        try {
-            var response = await fetch('/api/trim', { method: 'POST', body: formData });
-            var result = await response.json();
-            
-            if (result.success) {
-                showStatus('MP4 trimmed successfully! Click download to save.', 'success');
-                showDownloadButton();
-            } else {
-                showStatus('Trim failed: ' + (result.error || 'Unknown error'), 'error');
-            }
-        } catch (error) {
-            showStatus('Trim error: ' + error.message, 'error');
-        } finally {
-            showLoading(false);
-        }
+async function trimVideo() {
+    if (!currentVideoInfo) { 
+        showStatus('Please upload a video first', 'error'); 
+        return; 
     }
+    
+    var startTime = (currentStartPercent / 100) * currentVideoInfo.duration;
+    var endTime = (currentEndPercent / 100) * currentVideoInfo.duration;
+    
+    // Debug logging
+    console.log('========== TRIM DEBUG ==========');
+    console.log('currentStartPercent:', currentStartPercent);
+    console.log('currentEndPercent:', currentEndPercent);
+    console.log('video duration:', currentVideoInfo.duration);
+    console.log('startTime (seconds):', startTime);
+    console.log('endTime (seconds):', endTime);
+    console.log('segment duration:', endTime - startTime);
+    
+    if (endTime - startTime < 0.5) {
+        showStatus('Selected segment too short. Minimum 0.5 seconds.', 'error');
+        return;
+    }
+    
+    showLoading(true);
+    
+    var formData = new FormData();
+    formData.append('startTime', startTime.toString());
+    formData.append('endTime', endTime.toString());
+    
+    // Debug: Log FormData contents
+    console.log('FormData entries:');
+    for (var pair of formData.entries()) {
+        console.log('  ' + pair[0] + ' = ' + pair[1]);
+    }
+    
+    try {
+        console.log('Sending POST to /api/trim');
+        var response = await fetch('/api/trim', { 
+            method: 'POST', 
+            body: formData 
+        });
+        
+        console.log('Response status:', response.status);
+        var result = await response.json();
+        console.log('Response data:', result);
+        
+        if (result.success) {
+            showStatus('MP4 trimmed successfully! Click download to save.', 'success');
+            showDownloadButton();
+        } else {
+            showStatus('Trim failed: ' + (result.error || 'Unknown error'), 'error');
+        }
+    } catch (error) {
+        console.error('Trim error:', error);
+        showStatus('Trim error: ' + error.message, 'error');
+    } finally {
+        showLoading(false);
+    }
+}
     
     function showDownloadButton() {
         var trimActions = document.getElementById('trimActions');
