@@ -18,14 +18,12 @@
             color: #333;
         }
         
-        /* Modern Container */
         .video-container-wrapper {
             max-width: 1400px;
             margin: 0 auto;
             padding: 20px;
         }
         
-        /* Format Badge */
         .format-badge {
             display: inline-block;
             background: linear-gradient(135deg, #ff6b6b, #ee5a24);
@@ -46,7 +44,6 @@
             padding: 50px;
             text-align: center;
             border: 3px dashed #667eea;
-            cursor: pointer;
             transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             margin-bottom: 30px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.1);
@@ -106,71 +103,6 @@
             box-shadow: 0 6px 20px rgba(102,126,234,0.5);
         }
         
-        /* Info Panel */
-        .info-panel {
-            background: rgba(255,255,255,0.98);
-            border-radius: 24px;
-            padding: 25px;
-            margin-bottom: 30px;
-            display: none;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            animation: slideUp 0.5s ease;
-        }
-        
-        .info-panel.show {
-            display: block;
-        }
-        
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(30px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .info-title {
-            font-size: 1.4em;
-            font-weight: 700;
-            margin-bottom: 20px;
-            color: #667eea;
-            border-left: 4px solid #667eea;
-            padding-left: 15px;
-        }
-        
-        .info-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-        }
-        
-        .info-card {
-            background: linear-gradient(135deg, #f8f9fa, #fff);
-            padding: 18px;
-            border-radius: 16px;
-            text-align: center;
-            transition: all 0.3s;
-            border: 1px solid rgba(102,126,234,0.1);
-        }
-        
-        .info-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
-            border-color: rgba(102,126,234,0.3);
-        }
-        
-        .info-label {
-            font-size: 11px;
-            color: #999;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 8px;
-        }
-        
-        .info-value {
-            font-size: 16px;
-            font-weight: 700;
-            color: #333;
-            word-break: break-word;
-        }
-        
         /* Video Player Section */
         .video-player-section {
             background: rgba(0,0,0,0.95);
@@ -225,14 +157,15 @@
             transform: scale(0.96);
         }
         
-        /* Timeline Section - Mobile Optimized */
+        /* Timeline Section */
         .timeline-section {
             background: rgba(255,255,255,0.98);
             border-radius: 24px;
-            padding: 20px;
+            padding: 0;
             margin-bottom: 30px;
             display: none;
             box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
         }
         
         .timeline-section.show {
@@ -240,14 +173,90 @@
             animation: slideUp 0.5s ease;
         }
         
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Compact Video Info Header */
+        .video-info-header {
+            background: rgba(102,126,234,0.08);
+            padding: 10px 20px;
+            border-bottom: 1px solid rgba(102,126,234,0.15);
+        }
+        
+        .video-info-header h3 {
+            font-size: 0.8em;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #667eea;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .video-info-header h3::before {
+            content: '🎬';
+            font-size: 0.9em;
+        }
+        
+        .info-stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            row-gap: 5px;
+        }
+        
+        .info-stat {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 11px;
+            color: #555;
+            background: rgba(102,126,234,0.05);
+            padding: 3px 10px;
+            border-radius: 20px;
+        }
+        
+        .info-stat .stat-label {
+            font-weight: 500;
+            opacity: 0.7;
+        }
+        
+        .info-stat .stat-value {
+            font-weight: 600;
+            color: #333;
+        }
+        
+        /* Trim Content */
+        .trim-content {
+            padding: 20px;
+        }
+        
+        .trim-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #667eea;
+            border-left: 4px solid #667eea;
+            padding-left: 12px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .trim-title::before {
+            content: '✂️';
+        }
+        
         .timeline-wrapper {
             position: relative;
-            margin: 20px 0;
+            margin: 15px 0;
         }
         
         .timeline {
             background: #e8e8e8;
-            height: 60px;
+            height: 55px;
             border-radius: 40px;
             position: relative;
             cursor: pointer;
@@ -267,9 +276,9 @@
         
         .timeline-handle {
             position: absolute;
-            top: -12px;
-            width: 32px;
-            height: 84px;
+            top: -10px;
+            width: 30px;
+            height: 75px;
             background: white;
             border-radius: 20px;
             cursor: ew-resize;
@@ -280,7 +289,6 @@
             transition: box-shadow 0.2s;
         }
         
-        /* Larger touch targets for mobile */
         .timeline-handle::after {
             content: '';
             position: absolute;
@@ -306,95 +314,92 @@
         .timeline-handle.start::before {
             content: '◀';
             position: absolute;
-            left: 10px;
+            left: 9px;
             top: 50%;
             transform: translateY(-50%);
             color: white;
-            font-size: 14px;
+            font-size: 12px;
         }
         
         .timeline-handle.end::before {
             content: '▶';
             position: absolute;
-            right: 10px;
+            right: 9px;
             top: 50%;
             transform: translateY(-50%);
             color: white;
-            font-size: 14px;
+            font-size: 12px;
         }
         
         .timeline-markers {
             display: flex;
             justify-content: space-between;
-            margin-top: 15px;
+            margin-top: 12px;
             color: #666;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 500;
             padding: 0 5px;
         }
         
-        /* Time Inputs - Mobile Optimized */
         .time-inputs {
             display: flex;
-            gap: 12px;
+            gap: 10px;
             justify-content: center;
-            margin: 20px 0;
+            margin: 15px 0;
             flex-wrap: wrap;
         }
         
         .time-input-group {
             display: flex;
             flex-direction: column;
-            gap: 6px;
+            gap: 4px;
             text-align: center;
             flex: 1;
-            min-width: 70px;
+            min-width: 65px;
         }
         
         .time-input-group label {
             font-weight: 700;
             color: #667eea;
-            font-size: 10px;
+            font-size: 9px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
         
         .time-input-group input {
-            padding: 10px 8px;
+            padding: 8px 6px;
             border: 2px solid #e0e0e0;
             border-radius: 12px;
-            font-size: 14px;
+            font-size: 13px;
             width: 100%;
-            min-width: 80px;
+            min-width: 70px;
             text-align: center;
             font-family: monospace;
             font-weight: 600;
             background: #f8f9fa;
-            transition: all 0.3s;
         }
         
-        /* Action Buttons */
         .trim-actions {
             display: flex;
             gap: 12px;
             justify-content: center;
-            margin-top: 20px;
+            margin-top: 15px;
             flex-wrap: wrap;
         }
         
         .trim-btn {
-            padding: 14px 28px;
+            padding: 12px 24px;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
             border-radius: 50px;
             cursor: pointer;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: 700;
             transition: all 0.3s;
             box-shadow: 0 4px 15px rgba(102,126,234,0.4);
             flex: 1;
-            min-width: 140px;
+            min-width: 130px;
         }
         
         .trim-btn:active {
@@ -417,7 +422,7 @@
             bottom: 20px;
             left: 20px;
             right: 20px;
-            padding: 14px 20px;
+            padding: 12px 20px;
             border-radius: 50px;
             color: white;
             font-weight: 600;
@@ -426,7 +431,7 @@
             display: none;
             box-shadow: 0 5px 20px rgba(0,0,0,0.2);
             text-align: center;
-            font-size: 14px;
+            font-size: 13px;
         }
         
         @keyframes slideInUp {
@@ -436,7 +441,6 @@
         
         .status.success { background: linear-gradient(135deg, #4caf50, #45a049); }
         .status.error { background: linear-gradient(135deg, #f44336, #d32f2f); }
-        .status.info { background: linear-gradient(135deg, #2196f3, #1976d2); }
         
         /* Loading Overlay */
         .loading-overlay {
@@ -458,8 +462,8 @@
         }
         
         .spinner {
-            width: 50px;
-            height: 50px;
+            width: 45px;
+            height: 45px;
             border: 4px solid rgba(255,255,255,0.2);
             border-top: 4px solid #667eea;
             border-radius: 50%;
@@ -473,8 +477,8 @@
         
         .loading-text {
             color: white;
-            margin-top: 15px;
-            font-size: 16px;
+            margin-top: 12px;
+            font-size: 14px;
             font-weight: 500;
         }
         
@@ -482,13 +486,13 @@
         .uploaded-file-bar {
             background: linear-gradient(135deg, #667eea, #764ba2);
             border-radius: 60px;
-            padding: 12px 20px;
+            padding: 10px 18px;
             margin-bottom: 25px;
             display: none;
             align-items: center;
             justify-content: space-between;
             flex-wrap: wrap;
-            gap: 12px;
+            gap: 10px;
             box-shadow: 0 5px 20px rgba(0,0,0,0.1);
         }
         
@@ -504,10 +508,10 @@
         
         .file-info-text {
             color: white;
-            font-size: 13px;
+            font-size: 12px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
             word-break: break-all;
         }
@@ -515,10 +519,10 @@
         .file-name {
             font-weight: 700;
             background: rgba(255,255,255,0.2);
-            padding: 4px 10px;
+            padding: 3px 8px;
             border-radius: 30px;
-            font-size: 12px;
-            max-width: 200px;
+            font-size: 11px;
+            max-width: 180px;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
@@ -527,12 +531,12 @@
         .new-upload-btn {
             background: white;
             color: #667eea;
-            padding: 8px 18px;
+            padding: 6px 16px;
             border-radius: 40px;
             border: none;
             cursor: pointer;
             font-weight: 600;
-            font-size: 12px;
+            font-size: 11px;
             transition: all 0.3s;
         }
         
@@ -540,166 +544,37 @@
             transform: scale(0.95);
         }
         
-        /* Mobile Specific Styles */
+        /* Mobile Styles */
         @media (max-width: 768px) {
-            .video-container-wrapper {
-                padding: 12px;
-            }
-            
-            .upload-section {
-                padding: 30px 20px;
-            }
-            
-            .upload-icon {
-                font-size: 60px;
-            }
-            
-            .upload-section h3 {
-                font-size: 22px;
-            }
-            
-            .upload-btn {
-                padding: 12px 30px;
-                font-size: 14px;
-            }
-            
-            .info-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
-            }
-            
-            .info-card {
-                padding: 12px;
-            }
-            
-            .info-value {
-                font-size: 13px;
-            }
-            
-            .info-label {
-                font-size: 9px;
-            }
-            
-            .timeline {
-                height: 50px;
-            }
-            
-            .timeline-handle {
-                width: 28px;
-                height: 74px;
-                top: -12px;
-            }
-            
-            .timeline-handle.start::before,
-            .timeline-handle.end::before {
-                font-size: 12px;
-            }
-            
-            .time-inputs {
-                gap: 8px;
-            }
-            
-            .time-input-group input {
-                font-size: 12px;
-                padding: 8px 4px;
-                min-width: 65px;
-            }
-            
-            .time-input-group label {
-                font-size: 9px;
-            }
-            
-            .control-btn {
-                padding: 8px 16px;
-                font-size: 12px;
-                min-width: 65px;
-            }
-            
-            .trim-btn {
-                padding: 12px 20px;
-                font-size: 13px;
-                min-width: 120px;
-            }
-            
-            .player-controls {
-                gap: 8px;
-            }
-            
-            .file-name {
-                max-width: 150px;
-                font-size: 11px;
-            }
-            
-            .file-info-text {
-                font-size: 11px;
-            }
-            
-            .status {
-                left: 15px;
-                right: 15px;
-                bottom: 15px;
-                padding: 12px 18px;
-                font-size: 13px;
-            }
+            .video-container-wrapper { padding: 12px; }
+            .upload-section { padding: 30px 20px; }
+            .upload-icon { font-size: 60px; }
+            .upload-section h3 { font-size: 22px; }
+            .upload-btn { padding: 12px 30px; font-size: 14px; }
+            .timeline { height: 48px; }
+            .timeline-handle { width: 28px; height: 68px; top: -10px; }
+            .control-btn { padding: 8px 16px; font-size: 12px; min-width: 65px; }
+            .trim-btn { padding: 10px 18px; font-size: 12px; min-width: 110px; }
+            .file-name { max-width: 130px; font-size: 10px; }
+            .info-stat { font-size: 10px; padding: 2px 8px; }
+            .time-input-group input { font-size: 12px; min-width: 60px; }
         }
         
-        /* Small phones */
         @media (max-width: 480px) {
-            .info-grid {
-                grid-template-columns: 1fr;
-            }
-            
-            .time-inputs {
-                flex-direction: row;
-                flex-wrap: wrap;
-            }
-            
-            .time-input-group {
-                min-width: calc(50% - 8px);
-            }
-            
-            .trim-actions {
-                flex-direction: column;
-            }
-            
-            .trim-btn {
-                width: 100%;
-            }
-            
-            .player-controls {
-                flex-direction: row;
-                flex-wrap: wrap;
-            }
-            
-            .control-btn {
-                flex: 1;
-                text-align: center;
-            }
-            
-            .uploaded-file-bar {
-                flex-direction: column;
-                text-align: center;
-                border-radius: 20px;
-            }
-            
-            .file-info-text {
-                justify-content: center;
-            }
-            
-            .file-name {
-                max-width: none;
-                white-space: normal;
-                word-break: break-all;
-            }
+            .time-inputs { flex-direction: row; flex-wrap: wrap; }
+            .time-input-group { min-width: calc(50% - 6px); }
+            .trim-actions { flex-direction: column; }
+            .trim-btn { width: 100%; }
+            .player-controls { flex-direction: row; flex-wrap: wrap; }
+            .control-btn { flex: 1; text-align: center; }
+            .uploaded-file-bar { flex-direction: column; text-align: center; border-radius: 20px; }
+            .file-info-text { justify-content: center; }
+            .file-name { max-width: none; white-space: normal; word-break: break-all; }
+            .info-stats { justify-content: center; }
         }
         
-        /* Touch-friendly adjustments */
         @media (hover: none) and (pointer: coarse) {
-            .timeline-handle {
-                width: 36px;
-                height: 80px;
-            }
-            
+            .timeline-handle { width: 36px; height: 72px; }
             .control-btn, .trim-btn, .upload-btn, .new-upload-btn {
                 -webkit-tap-highlight-color: transparent;
             }
@@ -722,8 +597,8 @@
         <p>Tap or drag & drop to upload (Max: 500MB)</p>
         <p style="font-size: 12px; color: #999;">Supported: MP4 (H.264/H.265)</p>
         
-        <label for="videoInput" class="upload-btn" style="display: inline-block; cursor: pointer;">Choose MP4 File</label>
         <input type="file" id="videoInput" name="videoFile" accept="video/mp4" style="display: none;">
+        <button class="upload-btn" id="manualUploadBtn" type="button">Choose MP4 File</button>
     </div>
     
     <!-- Uploaded File Info Bar -->
@@ -733,13 +608,7 @@
             <span class="file-name" id="uploadedFileName"></span>
             <span id="uploadedFileSize"></span>
         </div>
-        <button class="new-upload-btn" onclick="showUploadSectionAgain()">➕ Upload New Video</button>
-    </div>
-    
-    <!-- Video Info Panel -->
-    <div class="info-panel" id="infoPanel">
-        <div class="info-title">📊 MP4 Video Information</div>
-        <div class="info-grid" id="infoGrid"></div>
+        <button class="new-upload-btn" id="newUploadBtn">➕ Upload New Video</button>
     </div>
     
     <!-- Video Player Section -->
@@ -753,48 +622,57 @@
         </div>
     </div>
     
-    <!-- Timeline Section -->
+    <!-- Timeline Section with Integrated Video Info -->
     <div class="timeline-section" id="timelineSection">
-        <div class="info-title">✂️ Trim MP4 Video</div>
-        <div class="timeline-wrapper">
-            <div class="timeline" id="timeline" onclick="seekToPosition(event)" ontouchstart="seekToPositionTouch(event)">
-                <div class="timeline-progress" id="timelineProgress"></div>
-                <div class="timeline-handle start" id="startHandle" 
-                     onmousedown="startDragStart(event)" 
-                     ontouchstart="startDragStartTouch(event)"></div>
-                <div class="timeline-handle end" id="endHandle" 
-                     onmousedown="startDragEnd(event)" 
-                     ontouchstart="startDragEndTouch(event)"></div>
-            </div>
-            <div class="timeline-markers">
-                <span>00:00</span>
-                <span id="midMarker">00:00</span>
-                <span id="endMarker">00:00</span>
-            </div>
+        <!-- Compact Video Info Header -->
+        <div class="video-info-header" id="videoInfoHeader" style="display: none;">
+            <h3>Video Information</h3>
+            <div class="info-stats" id="infoStats"></div>
         </div>
         
-        <div class="time-inputs">
-            <div class="time-input-group">
-                <label for="startTime">🎚️ Start</label>
-                <input type="text" id="startTime" readonly>
+        <!-- Trim Content -->
+        <div class="trim-content">
+            <div class="trim-title">Trim MP4 Video</div>
+            <div class="timeline-wrapper">
+                <div class="timeline" id="timeline" onclick="seekToPosition(event)" ontouchstart="seekToPositionTouch(event)">
+                    <div class="timeline-progress" id="timelineProgress"></div>
+                    <div class="timeline-handle start" id="startHandle" 
+                         onmousedown="startDragStart(event)" 
+                         ontouchstart="startDragStartTouch(event)"></div>
+                    <div class="timeline-handle end" id="endHandle" 
+                         onmousedown="startDragEnd(event)" 
+                         ontouchstart="startDragEndTouch(event)"></div>
+                </div>
+                <div class="timeline-markers">
+                    <span>00:00</span>
+                    <span id="midMarker">00:00</span>
+                    <span id="endMarker">00:00</span>
+                </div>
             </div>
-            <div class="time-input-group">
-                <label for="currentTime">⏵ Current</label>
-                <input type="text" id="currentTime" readonly>
+            
+            <div class="time-inputs">
+                <div class="time-input-group">
+                    <label for="startTime">🎚️ Start</label>
+                    <input type="text" id="startTime" readonly>
+                </div>
+                <div class="time-input-group">
+                    <label for="currentTime">⏵ Current</label>
+                    <input type="text" id="currentTime" readonly>
+                </div>
+                <div class="time-input-group">
+                    <label for="endTime">⏹️ End</label>
+                    <input type="text" id="endTime" readonly>
+                </div>
+                <div class="time-input-group">
+                    <label for="selectedDuration">⏱️ Duration</label>
+                    <input type="text" id="selectedDuration" readonly>
+                </div>
             </div>
-            <div class="time-input-group">
-                <label for="endTime">⏹️ End</label>
-                <input type="text" id="endTime" readonly>
+            
+            <div class="trim-actions" id="trimActions">
+                <button type="button" class="trim-btn" id="extractBtn">✂️ EXTRACT MP4</button>
+                <button type="button" class="trim-btn clear-btn" id="clearSessionBtn">🗑️ Clear</button>
             </div>
-            <div class="time-input-group">
-                <label for="selectedDuration">⏱️ Duration</label>
-                <input type="text" id="selectedDuration" readonly>
-            </div>
-        </div>
-        
-        <div class="trim-actions" id="trimActions">
-            <button type="button" class="trim-btn" onclick="trimVideo()">✂️ EXTRACT MP4</button>
-            <button type="button" class="trim-btn clear-btn" onclick="clearSession()">🗑️ Clear</button>
         </div>
     </div>
 </div>
@@ -817,15 +695,82 @@
     var currentStartPercent = 0;
     var currentEndPercent = 100;
     
+    // DOM Elements
     var videoInput = document.getElementById('videoInput');
     var uploadSection = document.getElementById('uploadSection');
+    var manualUploadBtn = document.getElementById('manualUploadBtn');
+    var newUploadBtn = document.getElementById('newUploadBtn');
     var uploadedFileBar = document.getElementById('uploadedFileBar');
     var uploadedFileNameSpan = document.getElementById('uploadedFileName');
     var uploadedFileSizeSpan = document.getElementById('uploadedFileSize');
     var videoPlayer = document.getElementById('videoPlayer');
-    var infoPanel = document.getElementById('infoPanel');
     var videoPlayerSection = document.getElementById('videoPlayerSection');
     var timelineSection = document.getElementById('timelineSection');
+    var videoInfoHeader = document.getElementById('videoInfoHeader');
+    var infoStats = document.getElementById('infoStats');
+    var extractBtn = document.getElementById('extractBtn');
+    var clearSessionBtn = document.getElementById('clearSessionBtn');
+    
+    // Open file picker - single source of truth
+    function openFilePicker() {
+        videoInput.click();
+    }
+    
+    // Manual upload button
+    manualUploadBtn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        openFilePicker();
+    });
+    
+    // Upload area click (only if not clicking the button)
+    uploadSection.addEventListener('click', function(e) {
+        if (e.target === manualUploadBtn || manualUploadBtn.contains(e.target)) {
+            return;
+        }
+        openFilePicker();
+    });
+    
+    // New upload button
+    newUploadBtn.addEventListener('click', function() {
+        showUploadSectionAgain();
+    });
+    
+    // Extract button
+    extractBtn.addEventListener('click', function() {
+        trimVideo();
+    });
+    
+    // Clear button
+    clearSessionBtn.addEventListener('click', function() {
+        clearSession();
+    });
+    
+    // File input change - upload immediately
+    videoInput.addEventListener('change', function(event) {
+        var file = event.target.files[0];
+        if (file) {
+            uploadFile(file);
+        }
+    });
+    
+    // Drag and drop
+    uploadSection.addEventListener('dragover', function(e) {
+        e.preventDefault();
+        uploadSection.style.borderColor = '#764ba2';
+    });
+    
+    uploadSection.addEventListener('dragleave', function() {
+        uploadSection.style.borderColor = '#667eea';
+    });
+    
+    uploadSection.addEventListener('drop', function(e) {
+        e.preventDefault();
+        uploadSection.style.borderColor = '#667eea';
+        var files = e.dataTransfer.files;
+        if (files.length > 0) {
+            uploadFile(files[0]);
+        }
+    });
     
     function showUploadSectionAgain() {
         uploadSection.classList.remove('hidden');
@@ -834,41 +779,11 @@
         clearSession();
     }
     
-    videoInput.addEventListener('change', function(event) {
-        var file = event.target.files[0];
-        if (file) {
-            uploadFile(file);
-        }
-    });
-    
-    var uploadArea = document.getElementById('uploadSection');
-    uploadArea.addEventListener('dragover', function(e) {
-        e.preventDefault();
-        uploadArea.style.borderColor = '#764ba2';
-    });
-    
-    uploadArea.addEventListener('dragleave', function() {
-        uploadArea.style.borderColor = '#667eea';
-    });
-    
-    uploadArea.addEventListener('drop', function(e) {
-        e.preventDefault();
-        uploadArea.style.borderColor = '#667eea';
-        var files = e.dataTransfer.files;
-        if (files.length > 0) {
-            uploadFile(files[0]);
-        }
-    });
-    
-    uploadArea.addEventListener('click', function() {
-        videoInput.click();
-    });
-    
+    // Timeline handles
     var startHandle = document.getElementById('startHandle');
     var endHandle = document.getElementById('endHandle');
     var timeline = document.getElementById('timeline');
     
-    // Mouse events
     startHandle.onmousedown = function(e) {
         isDraggingStart = true;
         e.preventDefault();
@@ -879,7 +794,6 @@
         e.preventDefault();
     };
     
-    // Touch events for mobile
     function startDragStartTouch(e) {
         isDraggingStart = true;
         e.preventDefault();
@@ -983,6 +897,7 @@
         event.preventDefault();
     }
     
+    // Upload file
     async function uploadFile(file) {
         if (!file.type.includes('mp4') && !file.name.toLowerCase().endsWith('.mp4')) {
             showStatus('Please upload a valid MP4 file', 'error');
@@ -1012,12 +927,12 @@
                 currentFile = file;
                 
                 uploadSection.classList.add('hidden');
-                uploadedFileNameSpan.textContent = file.name;
+                uploadedFileNameSpan.textContent = file.name.length > 35 ? file.name.substring(0, 32) + '...' : file.name;
                 uploadedFileSizeSpan.textContent = formatFileSize(file.size);
                 uploadedFileBar.classList.add('show');
                 
                 showStatus('MP4 uploaded successfully!', 'success');
-                displayVideoInfo(currentVideoInfo);
+                displayVideoInfoInHeader(currentVideoInfo);
                 setupVideoPlayer(file);
             } else {
                 showStatus('Upload failed: ' + (result.error || 'Unknown error'), 'error');
@@ -1030,18 +945,18 @@
         }
     }
     
-    function displayVideoInfo(info) {
-        var infoGrid = document.getElementById('infoGrid');
+    // Display video info in compact header
+    function displayVideoInfoInHeader(info) {
         var html = '';
-        html += '<div class="info-card"><div class="info-label">Filename</div><div class="info-value">' + escapeHtml(info.fileName) + '</div></div>';
-        html += '<div class="info-card"><div class="info-label">Duration</div><div class="info-value">' + formatDuration(info.duration) + '</div></div>';
-        html += '<div class="info-card"><div class="info-label">Resolution</div><div class="info-value">' + (info.width || '?') + 'x' + (info.height || '?') + '</div></div>';
-        html += '<div class="info-card"><div class="info-label">File Size</div><div class="info-value">' + formatFileSize(info.fileSize) + '</div></div>';
-        html += '<div class="info-card"><div class="info-label">Format</div><div class="info-value">' + (info.format || 'MP4') + '</div></div>';
-        html += '<div class="info-card"><div class="info-label">Codec</div><div class="info-value">' + (info.videoCodec || 'H.264') + '</div></div>';
-        infoGrid.innerHTML = html;
+        html += '<div class="info-stat"><span class="stat-label">📹</span><span class="stat-value">' + escapeHtml(info.fileName.length > 25 ? info.fileName.substring(0, 22) + '...' : info.fileName) + '</span></div>';
+        html += '<div class="info-stat"><span class="stat-label">⏱️</span><span class="stat-value">' + formatDuration(info.duration) + '</span></div>';
+        html += '<div class="info-stat"><span class="stat-label">📐</span><span class="stat-value">' + (info.width || '?') + 'x' + (info.height || '?') + '</span></div>';
+        html += '<div class="info-stat"><span class="stat-label">💾</span><span class="stat-value">' + formatFileSize(info.fileSize) + '</span></div>';
+        html += '<div class="info-stat"><span class="stat-label">🎞️</span><span class="stat-value">' + (info.format || 'MP4') + '</span></div>';
         
-        infoPanel.classList.add('show');
+        infoStats.innerHTML = html;
+        videoInfoHeader.style.display = 'block';
+        
         document.getElementById('endMarker').textContent = formatDuration(info.duration);
         document.getElementById('midMarker').textContent = formatDuration(info.duration / 2);
         document.getElementById('endTime').value = formatDuration(info.duration);
@@ -1163,7 +1078,7 @@
             videoPlayer.src = '';
             videoPlayerSection.classList.remove('show');
             timelineSection.classList.remove('show');
-            infoPanel.classList.remove('show');
+            videoInfoHeader.style.display = 'none';
             var btn = document.getElementById('downloadBtn');
             if (btn) btn.remove();
             videoInput.value = '';
