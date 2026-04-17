@@ -9,125 +9,581 @@
     
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; color: #333; }
         
-        .main-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 15px 0; box-shadow: 0 2px 20px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
-        .header-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
-        .logo h2 { color: white; margin: 0; font-size: 1.8em; }
-        .logo p { color: rgba(255,255,255,0.8); font-size: 12px; }
-        .nav-links { display: flex; list-style: none; gap: 20px; flex-wrap: wrap; }
-        .nav-links a { color: white; text-decoration: none; padding: 8px 15px; border-radius: 20px; transition: all 0.3s; font-weight: 500; }
-        .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.2); transform: translateY(-2px); }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
         
-        .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
-        .format-badge { display: inline-block; background: #ff6b6b; color: white; padding: 8px 20px; border-radius: 30px; font-size: 14px; font-weight: 600; margin-bottom: 20px; }
+        /* Modern Container */
+        .video-container-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
         
-        .upload-area { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 50px; text-align: center; border: 3px dashed #667eea; cursor: pointer; transition: all 0.3s ease; margin-bottom: 30px; }
-        .upload-area:hover, .upload-area.drag-over { border-color: #764ba2; background: rgba(255,255,255,1); transform: scale(1.01); }
-        .upload-icon { font-size: 70px; margin-bottom: 20px; }
-        .upload-area h3 { color: #667eea; margin-bottom: 10px; font-size: 24px; }
-        .upload-area p { color: #666; margin-bottom: 20px; }
-        .upload-btn { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 14px 35px; border: none; border-radius: 30px; cursor: pointer; font-size: 16px; font-weight: 600; transition: transform 0.3s; }
-        .upload-btn:hover { transform: translateY(-2px); }
+        /* Format Badge - Modern */
+        .format-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a24);
+            color: white;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            letter-spacing: 1px;
+        }
         
-        .info-panel, .video-container, .timeline-container { background: rgba(255,255,255,0.95); border-radius: 20px; padding: 25px; margin-bottom: 30px; display: none; }
-        .info-panel.show, .video-container.show, .timeline-container.show { display: block; animation: fadeIn 0.5s ease; }
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Upload Section - Modern Card */
+        .upload-section {
+            background: rgba(255,255,255,0.98);
+            border-radius: 28px;
+            padding: 50px;
+            text-align: center;
+            border: 3px dashed #667eea;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-bottom: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
         
-        .info-title { font-size: 1.3em; font-weight: 600; margin-bottom: 20px; color: #667eea; border-left: 4px solid #667eea; padding-left: 15px; }
-        .info-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; }
-        .info-card { background: #f8f9fa; padding: 15px; border-radius: 12px; text-align: center; }
-        .info-label { font-size: 11px; color: #999; text-transform: uppercase; margin-bottom: 8px; }
-        .info-value { font-size: 16px; font-weight: 600; color: #333; }
+        .upload-section:hover {
+            border-color: #764ba2;
+            background: white;
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+        }
         
-        video { width: 100%; max-height: 500px; border-radius: 12px; background: black; }
-        .player-controls, .trim-actions { display: flex; justify-content: center; gap: 15px; margin-top: 20px; flex-wrap: wrap; }
-        .control-btn, .trim-btn { padding: 10px 25px; background: #667eea; color: white; border: none; border-radius: 30px; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.3s; }
-        .control-btn:hover, .trim-btn:hover { background: #764ba2; transform: translateY(-2px); }
-        .clear-btn { background: #f44336; }
-        .clear-btn:hover { background: #d32f2f; }
-        .download-btn { background: #4caf50; }
+        .upload-section.hidden {
+            display: none;
+        }
         
-        .timeline-wrapper { position: relative; margin: 30px 0; }
-        .timeline { background: #e0e0e0; height: 60px; border-radius: 10px; position: relative; cursor: pointer; overflow: hidden; }
-        .timeline-progress { background: linear-gradient(90deg, #667eea, #764ba2); height: 100%; width: 0%; transition: width 0.1s linear; }
-        .timeline-handle { position: absolute; top: -10px; width: 24px; height: 80px; background: #667eea; border-radius: 12px; cursor: ew-resize; z-index: 10; box-shadow: 0 2px 15px rgba(0,0,0,0.2); }
-        .timeline-handle.start { left: 0%; background: #4caf50; }
-        .timeline-handle.end { right: 0%; background: #f44336; }
-        .timeline-handle.start::before { content: '◀'; position: absolute; left: 6px; top: 50%; transform: translateY(-50%); color: white; font-size: 14px; }
-        .timeline-handle.end::before { content: '▶'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); color: white; font-size: 14px; }
-        .timeline-markers { display: flex; justify-content: space-between; margin-top: 15px; color: #666; font-size: 13px; }
+        .upload-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
         
-        .time-inputs { display: flex; gap: 20px; justify-content: center; margin: 25px 0; flex-wrap: wrap; }
-        .time-input-group { display: flex; flex-direction: column; gap: 8px; text-align: center; }
-        .time-input-group label { font-weight: 600; color: #667eea; font-size: 12px; }
-        .time-input-group input { padding: 12px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 16px; width: 130px; text-align: center; background: #f8f9fa; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
         
-        .status { position: fixed; bottom: 20px; right: 20px; padding: 15px 25px; border-radius: 12px; color: white; font-weight: 600; z-index: 1000; display: none; box-shadow: 0 5px 20px rgba(0,0,0,0.2); }
-        .status.success { background: #4caf50; }
-        .status.error { background: #f44336; }
+        .upload-section h3 {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
         
-        .loading-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.85); display: none; justify-content: center; align-items: center; z-index: 2000; flex-direction: column; }
-        .loading-overlay.show { display: flex; }
-        .spinner { width: 60px; height: 60px; border: 5px solid #f3f3f3; border-top: 5px solid #667eea; border-radius: 50%; animation: spin 1s linear infinite; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .upload-section p {
+            color: #666;
+            margin-bottom: 25px;
+        }
         
-        .main-footer { background: #2c3e50; color: white; padding: 40px 0 20px 0; margin-top: 50px; }
-        .footer-container { max-width: 1400px; margin: 0 auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
-        .footer-section h4 { margin-bottom: 15px; color: #667eea; }
-        .footer-section p, .footer-section a { color: #bdc3c7; text-decoration: none; line-height: 1.8; }
-        .copyright { text-align: center; padding-top: 30px; margin-top: 30px; border-top: 1px solid #34495e; color: #bdc3c7; font-size: 14px; }
+        .upload-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 14px 40px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
         
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102,126,234,0.5);
+        }
+        
+        /* Info Panel - Modern Card */
+        .info-panel {
+            background: rgba(255,255,255,0.98);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            animation: slideUp 0.5s ease;
+        }
+        
+        .info-panel.show {
+            display: block;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .info-title {
+            font-size: 1.4em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #667eea;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        
+        .info-card {
+            background: linear-gradient(135deg, #f8f9fa, #fff);
+            padding: 18px;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(102,126,234,0.1);
+        }
+        
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            border-color: rgba(102,126,234,0.3);
+        }
+        
+        .info-label {
+            font-size: 11px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+        
+        .info-value {
+            font-size: 16px;
+            font-weight: 700;
+            color: #333;
+            word-break: break-word;
+        }
+        
+        /* Video Player Section */
+        .video-player-section {
+            background: rgba(0,0,0,0.95);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 30px;
+            display: none;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+        
+        .video-player-section.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        video {
+            width: 100%;
+            max-height: 500px;
+            border-radius: 16px;
+            background: black;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+        
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .control-btn {
+            padding: 10px 28px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .control-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
+        
+        /* Timeline Section */
+        .timeline-section {
+            background: rgba(255,255,255,0.98);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 30px;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-section.show {
+            display: block;
+            animation: slideUp 0.5s ease;
+        }
+        
+        .timeline-wrapper {
+            position: relative;
+            margin: 30px 0;
+        }
+        
+        .timeline {
+            background: #e8e8e8;
+            height: 60px;
+            border-radius: 40px;
+            position: relative;
+            cursor: pointer;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .timeline-progress {
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            height: 100%;
+            width: 0%;
+            transition: width 0.1s linear;
+            position: relative;
+            border-radius: 40px;
+        }
+        
+        .timeline-handle {
+            position: absolute;
+            top: -12px;
+            width: 28px;
+            height: 84px;
+            background: white;
+            border-radius: 20px;
+            cursor: ew-resize;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: 2px solid;
+            transition: box-shadow 0.2s;
+        }
+        
+        .timeline-handle:hover {
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .timeline-handle.start {
+            left: 0%;
+            background: #4caf50;
+            border-color: #388e3c;
+        }
+        
+        .timeline-handle.end {
+            right: 0%;
+            background: #f44336;
+            border-color: #d32f2f;
+        }
+        
+        .timeline-handle.start::before {
+            content: '◀';
+            position: absolute;
+            left: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 14px;
+        }
+        
+        .timeline-handle.end::before {
+            content: '▶';
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-size: 14px;
+        }
+        
+        .timeline-markers {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            color: #666;
+            font-size: 13px;
+            font-weight: 500;
+            padding: 0 10px;
+        }
+        
+        /* Time Inputs */
+        .time-inputs {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .time-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: center;
+        }
+        
+        .time-input-group label {
+            font-weight: 700;
+            color: #667eea;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .time-input-group input {
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 16px;
+            width: 130px;
+            text-align: center;
+            font-family: monospace;
+            font-weight: 600;
+            background: #f8f9fa;
+            transition: all 0.3s;
+        }
+        
+        .time-input-group input:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102,126,234,0.1);
+        }
+        
+        /* Action Buttons */
+        .trim-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .trim-btn {
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(102,126,234,0.4);
+        }
+        
+        .trim-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102,126,234,0.5);
+        }
+        
+        .trim-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .clear-btn {
+            background: linear-gradient(135deg, #f44336, #d32f2f);
+            box-shadow: 0 4px 15px rgba(244,67,54,0.3);
+        }
+        
+        .clear-btn:hover {
+            box-shadow: 0 6px 20px rgba(244,67,54,0.4);
+        }
+        
+        .download-btn {
+            background: linear-gradient(135deg, #4caf50, #45a049);
+            box-shadow: 0 4px 15px rgba(76,175,80,0.3);
+        }
+        
+        /* Status Message */
+        .status {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            padding: 15px 25px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 600;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease;
+            display: none;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .status.success { background: linear-gradient(135deg, #4caf50, #45a049); }
+        .status.error { background: linear-gradient(135deg, #f44336, #d32f2f); }
+        .status.info { background: linear-gradient(135deg, #2196f3, #1976d2); }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            flex-direction: column;
+        }
+        
+        .loading-overlay.show {
+            display: flex;
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-text {
+            color: white;
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        
+        /* New Uploaded File Info Bar */
+        .uploaded-file-bar {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 60px;
+            padding: 12px 25px;
+            margin-bottom: 25px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .uploaded-file-bar.show {
+            display: flex;
+            animation: slideDown 0.4s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .file-info-text {
+            color: white;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .file-name {
+            font-weight: 700;
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 30px;
+        }
+        
+        .new-upload-btn {
+            background: white;
+            color: #667eea;
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+        
+        .new-upload-btn:hover {
+            transform: scale(1.05);
+            background: #f0f0f0;
+        }
+        
+        /* Responsive */
         @media (max-width: 768px) {
-            .container { padding: 15px; }
-            .upload-area { padding: 30px; }
+            .video-container-wrapper { padding: 15px; }
+            .upload-section { padding: 30px; }
             .info-grid { grid-template-columns: repeat(2, 1fr); }
-            .timeline-handle { width: 18px; height: 70px; top: -8px; }
+            .timeline-handle { width: 22px; height: 70px; top: -10px; }
             .time-input-group input { width: 100px; font-size: 14px; }
-            .header-container { flex-direction: column; text-align: center; }
-            .nav-links { justify-content: center; }
+            .uploaded-file-bar { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
 <body>
 
-<header class="main-header">
-    <div class="header-container">
-        <div class="logo">
-            <a href="${pageContext.request.contextPath}/" style="text-decoration: none;">
-                <h2>🎬 VideoCutter</h2>
-            </a>
-            <p>Professional Video Trimmer</p>
-        </div>
-        <nav>
-            <ul class="nav-links">
-                <li><a href="${pageContext.request.contextPath}/">Home</a></li>
-                <li><a href="${pageContext.request.contextPath}/trim/mp4" class="active">MP4</a></li>
-                <li><a href="${pageContext.request.contextPath}/trim/mov">MOV</a></li>
-                <li><a href="${pageContext.request.contextPath}/trim/avi">AVI</a></li>
-                <li><a href="${pageContext.request.contextPath}/trim/mkv">MKV</a></li>
-                <li><a href="${pageContext.request.contextPath}/trim/webm">WEBM</a></li>
-                <li><a href="${pageContext.request.contextPath}/about">About</a></li>
-            </ul>
-        </nav>
-    </div>
-</header>
+<%@ include file="header.jsp" %>
 
-<div class="container">
+<div class="video-container-wrapper">
     <div style="text-align: center;">
         <span class="format-badge">🎥 MP4 FORMAT</span>
     </div>
     
-    <!-- Upload Area -->
-    <div class="upload-area" id="uploadArea">
+    <!-- Upload Section -->
+    <div class="upload-section" id="uploadSection">
         <div class="upload-icon">📹</div>
         <h3>Upload MP4 Video</h3>
         <p>Drag & drop or click to upload (Max: 500MB)</p>
         <p style="font-size: 12px; color: #999;">Supported: MP4 (H.264/H.265)</p>
         
-        <!-- Label properly associated with input using 'for' attribute -->
         <label for="videoInput" class="upload-btn" style="display: inline-block; cursor: pointer;">Choose MP4 File</label>
         <input type="file" id="videoInput" name="videoFile" accept="video/mp4" style="display: none;">
+    </div>
+    
+    <!-- Uploaded File Info Bar (appears after upload) -->
+    <div class="uploaded-file-bar" id="uploadedFileBar">
+        <div class="file-info-text">
+            <span>✅ Uploaded:</span>
+            <span class="file-name" id="uploadedFileName"></span>
+            <span id="uploadedFileSize"></span>
+        </div>
+        <button class="new-upload-btn" onclick="showUploadSectionAgain()">➕ Upload New Video</button>
     </div>
     
     <!-- Video Info Panel -->
@@ -136,8 +592,8 @@
         <div class="info-grid" id="infoGrid"></div>
     </div>
     
-    <!-- Video Player -->
-    <div class="video-container" id="videoContainer">
+    <!-- Video Player Section -->
+    <div class="video-player-section" id="videoPlayerSection">
         <video id="videoPlayer" controls></video>
         <div class="player-controls">
             <button type="button" class="control-btn" onclick="playVideo()">▶ Play</button>
@@ -147,8 +603,8 @@
         </div>
     </div>
     
-    <!-- Timeline Editor -->
-    <div class="timeline-container" id="timelineContainer">
+    <!-- Timeline Section -->
+    <div class="timeline-section" id="timelineSection">
         <div class="info-title">✂️ Trim MP4 Video</div>
         <div class="timeline-wrapper">
             <div class="timeline" id="timeline" onclick="seekToPosition(event)">
@@ -189,47 +645,16 @@
     </div>
 </div>
 
-<footer class="main-footer">
-    <div class="footer-container">
-        <div class="footer-section">
-            <h4>VideoCutter</h4>
-            <p>Professional online video trimming tool. Cut, trim, and extract video segments with precision.</p>
-        </div>
-        <div class="footer-section">
-            <h4>Quick Links</h4>
-            <p><a href="${pageContext.request.contextPath}/">Home</a></p>
-            <p><a href="${pageContext.request.contextPath}/trim/mp4">MP4 Cutter</a></p>
-            <p><a href="${pageContext.request.contextPath}/about">About Us</a></p>
-        </div>
-        <div class="footer-section">
-            <h4>Supported Formats</h4>
-            <p>✓ MP4 (H.264/H.265)</p>
-            <p>✓ MOV (QuickTime)</p>
-            <p>✓ AVI, MKV, WEBM</p>
-        </div>
-        <div class="footer-section">
-            <h4>Contact</h4>
-            <p>📧 support@videocutter.com</p>
-            <p>💬 24/7 Live Support</p>
-        </div>
-    </div>
-    <div class="copyright">
-        <p>&copy; 2024 VideoCutter - Professional Video Trimming Tool. All rights reserved.</p>
-    </div>
-</footer>
-
 <div class="status" id="status"></div>
 <div class="loading-overlay" id="loadingOverlay">
     <div class="spinner"></div>
     <div class="loading-text">Processing your MP4 video...</div>
 </div>
 
+<%@ include file="footer.jsp" %>
+
 <script>
 // <![CDATA[
-    // Get base URL for API calls
-    var baseUrl = window.location.origin;
-    
-    // Global variables
     var currentVideoInfo = null;
     var currentFile = null;
     var videoBlobUrl = null;
@@ -238,12 +663,23 @@
     var currentStartPercent = 0;
     var currentEndPercent = 100;
     
-    // DOM Elements
     var videoInput = document.getElementById('videoInput');
-    var uploadArea = document.getElementById('uploadArea');
+    var uploadSection = document.getElementById('uploadSection');
+    var uploadedFileBar = document.getElementById('uploadedFileBar');
+    var uploadedFileNameSpan = document.getElementById('uploadedFileName');
+    var uploadedFileSizeSpan = document.getElementById('uploadedFileSize');
     var videoPlayer = document.getElementById('videoPlayer');
+    var infoPanel = document.getElementById('infoPanel');
+    var videoPlayerSection = document.getElementById('videoPlayerSection');
+    var timelineSection = document.getElementById('timelineSection');
     
-    // Set up file input listener
+    function showUploadSectionAgain() {
+        uploadSection.classList.remove('hidden');
+        uploadedFileBar.classList.remove('show');
+        videoInput.value = '';
+        clearSession();
+    }
+    
     videoInput.addEventListener('change', function(event) {
         var file = event.target.files[0];
         if (file) {
@@ -251,49 +687,47 @@
         }
     });
     
-    // Drag and drop handlers
+    var uploadArea = document.getElementById('uploadSection');
     uploadArea.addEventListener('dragover', function(e) {
         e.preventDefault();
-        uploadArea.classList.add('drag-over');
+        uploadArea.style.borderColor = '#764ba2';
     });
     
     uploadArea.addEventListener('dragleave', function() {
-        uploadArea.classList.remove('drag-over');
+        uploadArea.style.borderColor = '#667eea';
     });
     
     uploadArea.addEventListener('drop', function(e) {
         e.preventDefault();
-        uploadArea.classList.remove('drag-over');
+        uploadArea.style.borderColor = '#667eea';
         var files = e.dataTransfer.files;
         if (files.length > 0) {
             uploadFile(files[0]);
         }
     });
     
-    // Click on upload area triggers file input
     uploadArea.addEventListener('click', function() {
         videoInput.click();
     });
     
-    // Drag handle functions
-    function startDragStart(event) {
+    var startHandle = document.getElementById('startHandle');
+    var endHandle = document.getElementById('endHandle');
+    var timeline = document.getElementById('timeline');
+    
+    startHandle.onmousedown = function(e) {
         isDraggingStart = true;
-        event.preventDefault();
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-    }
+        e.preventDefault();
+    };
     
-    function startDragEnd(event) {
+    endHandle.onmousedown = function(e) {
         isDraggingEnd = true;
-        event.preventDefault();
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
-    }
+        e.preventDefault();
+    };
     
-    function onMouseMove(event) {
-        var timeline = document.getElementById('timeline');
+    document.onmousemove = function(e) {
+        if (!currentVideoInfo) return;
         var rect = timeline.getBoundingClientRect();
-        var percent = ((event.clientX - rect.left) / rect.width) * 100;
+        var percent = ((e.clientX - rect.left) / rect.width) * 100;
         percent = Math.max(0, Math.min(100, percent));
         
         if (isDraggingStart) {
@@ -307,26 +741,37 @@
             updateHandles();
             updateTimeInputs();
         }
-    }
+    };
     
-    function onMouseUp() {
+    document.onmouseup = function() {
         isDraggingStart = false;
         isDraggingEnd = false;
-        document.removeEventListener('mousemove', onMouseMove);
-        document.removeEventListener('mouseup', onMouseUp);
-    }
+    };
     
-    // Seek to position on timeline click
+    timeline.onclick = function(e) {
+        if (!currentVideoInfo) return;
+        var rect = timeline.getBoundingClientRect();
+        var percent = (e.clientX - rect.left) / rect.width;
+        videoPlayer.currentTime = percent * currentVideoInfo.duration;
+    };
+    
     function seekToPosition(event) {
         if (!currentVideoInfo) return;
-        var timeline = document.getElementById('timeline');
         var rect = timeline.getBoundingClientRect();
         var percent = (event.clientX - rect.left) / rect.width;
-        var time = percent * currentVideoInfo.duration;
-        videoPlayer.currentTime = time;
+        videoPlayer.currentTime = percent * currentVideoInfo.duration;
     }
     
-    // Upload file function
+    function startDragStart(event) {
+        isDraggingStart = true;
+        event.preventDefault();
+    }
+    
+    function startDragEnd(event) {
+        isDraggingEnd = true;
+        event.preventDefault();
+    }
+    
     async function uploadFile(file) {
         if (!file.type.includes('mp4') && !file.name.toLowerCase().endsWith('.mp4')) {
             showStatus('Please upload a valid MP4 file', 'error');
@@ -344,21 +789,23 @@
         formData.append('videoFile', file);
         
         try {
-            console.log('Uploading to: /api/upload');
-            
             var response = await fetch('/api/upload', {
                 method: 'POST',
                 body: formData
             });
             
-            console.log('Response status:', response.status);
-            
             var result = await response.json();
-            console.log('Response data:', result);
             
             if (result.success) {
                 currentVideoInfo = result.data;
                 currentFile = file;
+                
+                // Hide upload section, show file bar
+                uploadSection.classList.add('hidden');
+                uploadedFileNameSpan.textContent = file.name;
+                uploadedFileSizeSpan.textContent = formatFileSize(file.size);
+                uploadedFileBar.classList.add('show');
+                
                 showStatus('MP4 uploaded successfully!', 'success');
                 displayVideoInfo(currentVideoInfo);
                 setupVideoPlayer(file);
@@ -373,7 +820,6 @@
         }
     }
     
-    // Display video information - NO TEMPLATE LITERALS
     function displayVideoInfo(info) {
         var infoGrid = document.getElementById('infoGrid');
         var html = '';
@@ -385,7 +831,7 @@
         html += '<div class="info-card"><div class="info-label">Codec</div><div class="info-value">' + (info.videoCodec || 'H.264') + '</div></div>';
         infoGrid.innerHTML = html;
         
-        document.getElementById('infoPanel').classList.add('show');
+        infoPanel.classList.add('show');
         document.getElementById('endMarker').textContent = formatDuration(info.duration);
         document.getElementById('midMarker').textContent = formatDuration(info.duration / 2);
         document.getElementById('endTime').value = formatDuration(info.duration);
@@ -396,21 +842,20 @@
         updateTimeInputs();
     }
     
-    // Setup video player
     function setupVideoPlayer(file) {
         if (videoBlobUrl) URL.revokeObjectURL(videoBlobUrl);
         videoBlobUrl = URL.createObjectURL(file);
         videoPlayer.src = videoBlobUrl;
         
-        videoPlayer.addEventListener('loadedmetadata', function() {
-            document.getElementById('videoContainer').classList.add('show');
-            document.getElementById('timelineContainer').classList.add('show');
-        });
+        videoPlayer.onloadedmetadata = function() {
+            videoPlayerSection.classList.add('show');
+            timelineSection.classList.add('show');
+        };
         
-        videoPlayer.addEventListener('timeupdate', function() {
+        videoPlayer.ontimeupdate = function() {
             document.getElementById('currentTime').value = formatDuration(videoPlayer.currentTime);
             updateTimelineProgress();
-        });
+        };
     }
     
     function updateTimelineProgress() {
@@ -420,8 +865,8 @@
     }
     
     function updateHandles() {
-        document.getElementById('startHandle').style.left = currentStartPercent + '%';
-        document.getElementById('endHandle').style.right = (100 - currentEndPercent) + '%';
+        startHandle.style.left = currentStartPercent + '%';
+        endHandle.style.right = (100 - currentEndPercent) + '%';
     }
     
     function updateTimeInputs() {
@@ -494,7 +939,7 @@
             var downloadBtn = document.createElement('button');
             downloadBtn.id = 'downloadBtn';
             downloadBtn.className = 'trim-btn download-btn';
-            downloadBtn.innerHTML = 'DOWNLOAD TRIMMED MP4';
+            downloadBtn.innerHTML = '📥 DOWNLOAD TRIMMED MP4';
             downloadBtn.onclick = function() { window.location.href = '/api/download'; };
             trimActions.appendChild(downloadBtn);
         }
@@ -506,9 +951,9 @@
             await fetch('/api/clear', { method: 'POST' });
             currentVideoInfo = null;
             videoPlayer.src = '';
-            document.getElementById('videoContainer').classList.remove('show');
-            document.getElementById('timelineContainer').classList.remove('show');
-            document.getElementById('infoPanel').classList.remove('show');
+            videoPlayerSection.classList.remove('show');
+            timelineSection.classList.remove('show');
+            infoPanel.classList.remove('show');
             var btn = document.getElementById('downloadBtn');
             if (btn) btn.remove();
             videoInput.value = '';
