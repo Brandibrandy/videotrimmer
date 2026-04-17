@@ -9,14 +9,36 @@ public class VideoTrimService {
     // Trim video using FFmpeg
     public boolean trimVideo(File inputFile, File outputFile, double startTime, double endTime) {
         try {
-            // Calculate duration
-            double duration = endTime - startTime;
+            System.out.println("========== VIDEOTRIMSERVICE START ==========");
+            System.out.println("Input file exists: " + inputFile.exists());
+            System.out.println("Input file path: " + inputFile.getAbsolutePath());
+            System.out.println("Input file size: " + inputFile.length());
+            System.out.println("Output file path: " + outputFile.getAbsolutePath());
+            System.out.println("Start time: " + startTime);
+            System.out.println("End time: " + endTime);
             
-            // Format time for FFmpeg (HH:MM:SS.milliseconds)
+            // Check if FFmpeg is available
+            System.out.println("Checking for FFmpeg...");
+            try {
+                ProcessBuilder checkPb = new ProcessBuilder("which", "ffmpeg");
+                Process checkProcess = checkPb.start();
+                BufferedReader checkReader = new BufferedReader(new InputStreamReader(checkProcess.getInputStream()));
+                String ffmpegPath = checkReader.readLine();
+                System.out.println("FFmpeg found at: " + ffmpegPath);
+                checkProcess.waitFor();
+            } catch (Exception e) {
+                System.err.println("FFmpeg check failed: " + e.getMessage());
+            }
+            
+            double duration = endTime - startTime;
+            System.out.println("Duration to trim: " + duration);
+            
             String startTimeFormatted = formatTime(startTime);
             String durationFormatted = formatTime(duration);
             
-            // FFmpeg command for accurate cutting with re-encoding
+            System.out.println("Formatted start: " + startTimeFormatted);
+            System.out.println("Formatted duration: " + durationFormatted);
+            
             String[] cmd = {
                 "ffmpeg",
                 "-i", inputFile.getAbsolutePath(),
@@ -31,29 +53,36 @@ public class VideoTrimService {
                 outputFile.getAbsolutePath()
             };
             
-            // Execute FFmpeg
+            System.out.println("Running command: " + String.join(" ", cmd));
+            
             ProcessBuilder processBuilder = new ProcessBuilder(cmd);
             processBuilder.redirectErrorStream(true);
             Process process = processBuilder.start();
             
-            // Read output (optional - for debugging)
+            // Read and print all output
             BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
             String line;
-            StringBuilder output = new StringBuilder();
             while ((line = reader.readLine()) != null) {
-                output.append(line).append("\n");
+                System.out.println("FFmpeg: " + line);
             }
             
             int exitCode = process.waitFor();
+            System.out.println("FFmpeg exit code: " + exitCode);
             
             if (exitCode == 0 && outputFile.exists() && outputFile.length() > 0) {
+                System.out.println("Trim SUCCESS! Output size: " + outputFile.length());
                 return true;
             } else {
-                System.err.println("FFmpeg error: " + output.toString());
+                System.err.println("Trim FAILED! Exit code: " + exitCode);
+                System.err.println("Output file exists: " + outputFile.exists());
+                if (outputFile.exists()) {
+                    System.err.println("Output file size: " + outputFile.length());
+                }
                 return false;
             }
             
         } catch (Exception e) {
+            System.err.println("Trim exception: " + e.getMessage());
             e.printStackTrace();
             return false;
         }
@@ -75,10 +104,20 @@ public class VideoTrimService {
                 outputFile.getAbsolutePath()
             };
             
+            System.out.println("Fast trim command: " + String.join(" ", cmd));
+            
             ProcessBuilder processBuilder = new ProcessBuilder(cmd);
             processBuilder.redirectErrorStream(true);
             Process process = processBuilder.start();
+            
+            BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+            String line;
+            while ((line = reader.readLine()) != null) {
+                System.out.println("FFmpeg: " + line);
+            }
+            
             int exitCode = process.waitFor();
+            System.out.println("FFmpeg exit code: " + exitCode);
             
             return exitCode == 0 && outputFile.exists() && outputFile.length() > 0;
             
@@ -88,7 +127,7 @@ public class VideoTrimService {
         }
     }
     
-    // Get trimmed video preview (small segment)
+    // Get trimmed video preview
     public File getPreviewSegment(File inputFile, String sessionId, double startTime, double previewDuration) throws Exception {
         File sessionDir = new File(System.getProperty("catalina.base") + File.separator + "temp" + File.separator + "video_uploads", sessionId);
         File previewFile = new File(sessionDir, "preview_" + System.currentTimeMillis() + ".mp4");
