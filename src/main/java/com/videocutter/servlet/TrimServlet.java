@@ -41,8 +41,7 @@ public class TrimServlet extends HttpServlet {
             VideoInfo videoInfo = (VideoInfo) request.getSession().getAttribute("videoInfo");
             String uploadedFileName = (String) request.getSession().getAttribute("uploadedFileName");
             
-            System.out.println("TrimServlet - Session ID: " + sessionId);
-            System.out.println("TrimServlet - Content-Type: " + request.getContentType());
+            System.out.println("=== TrimServlet START ===");
             
             if (videoInfo == null || uploadedFileName == null) {
                 jsonResponse.addProperty("success", false);
@@ -51,46 +50,23 @@ public class TrimServlet extends HttpServlet {
                 return;
             }
             
-            // Method 1: Try to get from parts (multipart/form-data)
+            // Read parameters from multipart form data
             double startTime = 0;
             double endTime = 0;
             boolean foundStart = false;
             boolean foundEnd = false;
             
-            try {
-                for (Part part : request.getParts()) {
-                    String name = part.getName();
-                    System.out.println("Part name: " + name);
-                    
-                    if ("startTime".equals(name)) {
-                        String value = new BufferedReader(new InputStreamReader(part.getInputStream()))
-                            .lines().collect(Collectors.joining());
-                        startTime = Double.parseDouble(value);
-                        foundStart = true;
-                        System.out.println("Found startTime: " + startTime);
-                    } else if ("endTime".equals(name)) {
-                        String value = new BufferedReader(new InputStreamReader(part.getInputStream()))
-                            .lines().collect(Collectors.joining());
-                        endTime = Double.parseDouble(value);
-                        foundEnd = true;
-                        System.out.println("Found endTime: " + endTime);
-                    }
-                }
-            } catch (Exception e) {
-                System.out.println("Error reading parts: " + e.getMessage());
-            }
-            
-            // Method 2: Try to get from parameters (for URL-encoded or JSON)
-            if (!foundStart || !foundEnd) {
-                String startTimeStr = request.getParameter("startTime");
-                String endTimeStr = request.getParameter("endTime");
-                System.out.println("Parameter startTime: " + startTimeStr);
-                System.out.println("Parameter endTime: " + endTimeStr);
-                
-                if (startTimeStr != null && endTimeStr != null) {
-                    startTime = Double.parseDouble(startTimeStr);
-                    endTime = Double.parseDouble(endTimeStr);
+            for (Part part : request.getParts()) {
+                String name = part.getName();
+                if ("startTime".equals(name)) {
+                    String value = new BufferedReader(new InputStreamReader(part.getInputStream()))
+                        .lines().collect(Collectors.joining());
+                    startTime = Double.parseDouble(value);
                     foundStart = true;
+                } else if ("endTime".equals(name)) {
+                    String value = new BufferedReader(new InputStreamReader(part.getInputStream()))
+                        .lines().collect(Collectors.joining());
+                    endTime = Double.parseDouble(value);
                     foundEnd = true;
                 }
             }
@@ -102,32 +78,39 @@ public class TrimServlet extends HttpServlet {
                 return;
             }
             
-            System.out.println("Final trim params: start=" + startTime + ", end=" + endTime);
+            System.out.println("Trimming from " + startTime + " to " + endTime);
             
             File inputFile = FileUtil.getUploadedFile(sessionId, uploadedFileName);
             File outputFile = FileUtil.getTrimmedFile(sessionId, videoInfo.getFileName());
             
+            // Run trim in a separate thread with timeout
             boolean success = videoTrimService.trimVideo(inputFile, outputFile, startTime, endTime);
             
-            if (success) {
+            if (success && outputFile.exists() && outputFile.length() > 0) {
                 request.getSession().setAttribute("trimmedFileName", outputFile.getName());
                 jsonResponse.addProperty("success", true);
                 jsonResponse.addProperty("message", "Video trimmed successfully");
                 jsonResponse.addProperty("fileName", outputFile.getName());
                 jsonResponse.addProperty("fileSize", outputFile.length());
                 jsonResponse.addProperty("duration", endTime - startTime);
+                System.out.println("Trim SUCCESS! Sending response.");
             } else {
                 jsonResponse.addProperty("success", false);
                 jsonResponse.addProperty("error", "Failed to trim video");
+                System.out.println("Trim FAILED!");
             }
+            
             out.print(gson.toJson(jsonResponse));
+            out.flush();
+            System.out.println("Response sent: " + jsonResponse.toString());
             
         } catch (Exception e) {
-            System.out.println("TrimServlet error: " + e.getMessage());
+            System.err.println("TrimServlet error: " + e.getMessage());
             e.printStackTrace();
             jsonResponse.addProperty("success", false);
             jsonResponse.addProperty("error", e.getMessage());
             out.print(gson.toJson(jsonResponse));
+            out.flush();
         }
     }
 }
