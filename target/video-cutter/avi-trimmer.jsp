@@ -607,10 +607,10 @@
     <div class="video-player-section" id="videoPlayerSection">
         <video id="videoPlayer" controls playsinline></video>
         <div class="player-controls">
-            <button type="button" class="control-btn" onclick="playVideo()">▶ Play</button>
-            <button type="button" class="control-btn" onclick="pauseVideo()">⏸ Pause</button>
-            <button type="button" class="control-btn" onclick="resetVideo()">🔄 Reset</button>
-            <button type="button" class="control-btn" onclick="previewCut()">🎨 Preview</button>
+            <button type="button" class="control-btn" id="playBtn">▶ Play</button>
+            <button type="button" class="control-btn" id="pauseBtn">⏸ Pause</button>
+            <button type="button" class="control-btn" id="resetBtn">🔄 Reset</button>
+            <button type="button" class="control-btn" id="previewBtn">🎨 Preview</button>
         </div>
     </div>
     
@@ -698,6 +698,46 @@
     var infoStats = document.getElementById('infoStats');
     var extractBtn = document.getElementById('extractBtn');
     var clearSessionBtn = document.getElementById('clearSessionBtn');
+    
+    // Video control buttons
+    var playBtn = document.getElementById('playBtn');
+    var pauseBtn = document.getElementById('pauseBtn');
+    var resetBtn = document.getElementById('resetBtn');
+    var previewBtn = document.getElementById('previewBtn');
+    
+    // Video control functions
+    function playVideo() {
+        if (videoPlayer) {
+            videoPlayer.play();
+            console.log('Play clicked');
+        }
+    }
+    
+    function pauseVideo() {
+        if (videoPlayer) {
+            videoPlayer.pause();
+            console.log('Pause clicked');
+        }
+    }
+    
+    function resetVideo() {
+        if (videoPlayer) {
+            videoPlayer.currentTime = 0;
+            videoPlayer.play();
+            console.log('Reset clicked');
+        }
+    }
+    
+    // Attach button event listeners
+    if (playBtn) {
+        playBtn.addEventListener('click', playVideo);
+    }
+    if (pauseBtn) {
+        pauseBtn.addEventListener('click', pauseVideo);
+    }
+    if (resetBtn) {
+        resetBtn.addEventListener('click', resetVideo);
+    }
     
     function openFilePicker() {
         videoInput.click();
@@ -917,7 +957,7 @@
                 displayVideoInfoInHeader(currentVideoInfo);
                 setupVideoPlayer(file);
                 
-                // FORCE SHOW the trim section
+                // Show the sections
                 videoPlayerSection.classList.add('show');
                 timelineSection.classList.add('show');
                 
@@ -959,7 +999,7 @@
         videoPlayer.src = videoBlobUrl;
         
         videoPlayer.onloadedmetadata = function() {
-            // Already showing, but ensure
+            console.log('Video metadata loaded');
             videoPlayerSection.classList.add('show');
             timelineSection.classList.add('show');
         };
@@ -967,6 +1007,11 @@
         videoPlayer.ontimeupdate = function() {
             document.getElementById('currentTime').value = formatDuration(videoPlayer.currentTime);
             updateTimelineProgress();
+        };
+        
+        videoPlayer.onerror = function(e) {
+            console.error('Video error:', e);
+            showStatus('Error loading video', 'error');
         };
     }
     
@@ -993,12 +1038,12 @@
         document.getElementById('selectedDuration').value = formatDuration(selectedDur);
     }
     
-    function playVideo() { videoPlayer.play(); }
-    function pauseVideo() { videoPlayer.pause(); }
-    function resetVideo() { videoPlayer.currentTime = 0; videoPlayer.play(); }
-    
+    // Preview cut function
     function previewCut() {
-        if (!currentVideoInfo) { showStatus('Please upload a video first', 'error'); return; }
+        if (!currentVideoInfo) { 
+            showStatus('Please upload a video first', 'error'); 
+            return; 
+        }
         var startTime = (currentStartPercent / 100) * currentVideoInfo.duration;
         var endTime = (currentEndPercent / 100) * currentVideoInfo.duration;
         videoPlayer.currentTime = startTime;
@@ -1009,6 +1054,12 @@
                 clearInterval(checkInterval);
             }
         }, 100);
+        console.log('Preview cut from', startTime, 'to', endTime);
+    }
+    
+    // Attach preview button
+    if (previewBtn) {
+        previewBtn.addEventListener('click', previewCut);
     }
     
     async function trimVideo() {
