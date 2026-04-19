@@ -37,7 +37,6 @@
             letter-spacing: 1px;
         }
         
-        /* Upload Section */
         .upload-section {
             background: rgba(255,255,255,0.98);
             border-radius: 28px;
@@ -103,7 +102,6 @@
             box-shadow: 0 6px 20px rgba(102,126,234,0.5);
         }
         
-        /* Video Player Section */
         .video-player-section {
             background: rgba(0,0,0,0.95);
             border-radius: 24px;
@@ -157,7 +155,6 @@
             transform: scale(0.96);
         }
         
-        /* Timeline Section */
         .timeline-section {
             background: rgba(255,255,255,0.98);
             border-radius: 24px;
@@ -178,7 +175,6 @@
             to { opacity: 1; transform: translateY(0); }
         }
         
-        /* Compact Video Info Header */
         .video-info-header {
             background: rgba(102,126,234,0.08);
             padding: 10px 20px;
@@ -228,7 +224,6 @@
             color: #333;
         }
         
-        /* Trim Content */
         .trim-content {
             padding: 20px;
         }
@@ -416,7 +411,6 @@
             box-shadow: 0 4px 15px rgba(76,175,80,0.3);
         }
         
-        /* Status Message */
         .status {
             position: fixed;
             bottom: 20px;
@@ -442,7 +436,6 @@
         .status.success { background: linear-gradient(135deg, #4caf50, #45a049); }
         .status.error { background: linear-gradient(135deg, #f44336, #d32f2f); }
         
-        /* Loading Overlay */
         .loading-overlay {
             position: fixed;
             top: 0;
@@ -482,7 +475,6 @@
             font-weight: 500;
         }
         
-        /* Uploaded File Info Bar */
         .uploaded-file-bar {
             background: linear-gradient(135deg, #667eea, #764ba2);
             border-radius: 60px;
@@ -544,12 +536,10 @@
             transform: scale(0.95);
         }
         
-        /* AVI Specific Badge Color */
         .avi-badge {
             background: linear-gradient(135deg, #e91e63, #c2185b);
         }
         
-        /* Mobile Styles */
         @media (max-width: 768px) {
             .video-container-wrapper { padding: 12px; }
             .upload-section { padding: 30px 20px; }
@@ -595,7 +585,6 @@
         <span class="format-badge avi-badge">🎥 AVI FORMAT</span>
     </div>
     
-    <!-- Upload Section -->
     <div class="upload-section" id="uploadSection">
         <div class="upload-icon">🎞️</div>
         <h3>Upload AVI Video</h3>
@@ -606,7 +595,6 @@
         <button class="upload-btn" id="manualUploadBtn" type="button">Choose AVI File</button>
     </div>
     
-    <!-- Uploaded File Info Bar -->
     <div class="uploaded-file-bar" id="uploadedFileBar">
         <div class="file-info-text">
             <span>✅ Uploaded:</span>
@@ -616,7 +604,6 @@
         <button class="new-upload-btn" id="newUploadBtn">➕ Upload New Video</button>
     </div>
     
-    <!-- Video Player Section -->
     <div class="video-player-section" id="videoPlayerSection">
         <video id="videoPlayer" controls playsinline></video>
         <div class="player-controls">
@@ -627,15 +614,12 @@
         </div>
     </div>
     
-    <!-- Timeline Section with Integrated Video Info -->
     <div class="timeline-section" id="timelineSection">
-        <!-- Compact Video Info Header -->
         <div class="video-info-header" id="videoInfoHeader" style="display: none;">
             <h3>Video Information</h3>
             <div class="info-stats" id="infoStats"></div>
         </div>
         
-        <!-- Trim Content -->
         <div class="trim-content">
             <div class="trim-title">Trim AVI Video</div>
             <div class="timeline-wrapper">
@@ -700,7 +684,6 @@
     var currentStartPercent = 0;
     var currentEndPercent = 100;
     
-    // DOM Elements
     var videoInput = document.getElementById('videoInput');
     var uploadSection = document.getElementById('uploadSection');
     var manualUploadBtn = document.getElementById('manualUploadBtn');
@@ -716,18 +699,15 @@
     var extractBtn = document.getElementById('extractBtn');
     var clearSessionBtn = document.getElementById('clearSessionBtn');
     
-    // Open file picker - single source of truth
     function openFilePicker() {
         videoInput.click();
     }
     
-    // Manual upload button
     manualUploadBtn.addEventListener('click', function(e) {
         e.stopPropagation();
         openFilePicker();
     });
     
-    // Upload area click (only if not clicking the button)
     uploadSection.addEventListener('click', function(e) {
         if (e.target === manualUploadBtn || manualUploadBtn.contains(e.target)) {
             return;
@@ -735,22 +715,18 @@
         openFilePicker();
     });
     
-    // New upload button
     newUploadBtn.addEventListener('click', function() {
         showUploadSectionAgain();
     });
     
-    // Extract button
     extractBtn.addEventListener('click', function() {
         trimVideo();
     });
     
-    // Clear button
     clearSessionBtn.addEventListener('click', function() {
         clearSession();
     });
     
-    // File input change - upload immediately
     videoInput.addEventListener('change', function(event) {
         var file = event.target.files[0];
         if (file) {
@@ -758,7 +734,6 @@
         }
     });
     
-    // Drag and drop
     uploadSection.addEventListener('dragover', function(e) {
         e.preventDefault();
         uploadSection.style.borderColor = '#764ba2';
@@ -784,7 +759,6 @@
         clearSession();
     }
     
-    // Timeline handles
     var startHandle = document.getElementById('startHandle');
     var endHandle = document.getElementById('endHandle');
     var timeline = document.getElementById('timeline');
@@ -902,9 +876,7 @@
         event.preventDefault();
     }
     
-    // Upload file - AVI specific validation
     async function uploadFile(file) {
-        // Validate AVI format
         var isValidAvi = file.type.includes('x-msvideo') || 
                          file.name.toLowerCase().endsWith('.avi') ||
                          file.type === 'video/x-msvideo';
@@ -944,6 +916,11 @@
                 showStatus('AVI uploaded successfully!', 'success');
                 displayVideoInfoInHeader(currentVideoInfo);
                 setupVideoPlayer(file);
+                
+                // FORCE SHOW the trim section
+                videoPlayerSection.classList.add('show');
+                timelineSection.classList.add('show');
+                
             } else {
                 showStatus('Upload failed: ' + (result.error || 'Unknown error'), 'error');
             }
@@ -955,7 +932,6 @@
         }
     }
     
-    // Display video info in compact header
     function displayVideoInfoInHeader(info) {
         var html = '';
         html += '<div class="info-stat"><span class="stat-label">📹</span><span class="stat-value">' + escapeHtml(info.fileName.length > 25 ? info.fileName.substring(0, 22) + '...' : info.fileName) + '</span></div>';
@@ -983,6 +959,7 @@
         videoPlayer.src = videoBlobUrl;
         
         videoPlayer.onloadedmetadata = function() {
+            // Already showing, but ensure
             videoPlayerSection.classList.add('show');
             timelineSection.classList.add('show');
         };
