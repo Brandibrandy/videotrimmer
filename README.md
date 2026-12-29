@@ -144,6 +144,25 @@ stopped container before creating another one with the same name:
 docker rm video-cutter
 ```
 
+## Publish to Docker Hub
+
+The GitHub Actions workflow at `.github/workflows/docker-publish.yml` builds
+and publishes `bmmtechs/videotrimmer` after every branch push and every pushed
+version tag matching `v*`.
+
+Before the first push, create a Docker Hub access token with permission to push
+images. Add it to the repository at **Settings > Secrets and variables >
+Actions > Repository secrets** with the name `DOCKERHUB_TOKEN`. The workflow
+uses the `bmmtechs` Docker Hub account.
+
+Each branch push publishes a branch tag and a `sha-<commit>` tag. Pushes to the
+default branch also update `latest`. Version tags such as `v1.2.3` publish
+`1.2.3`, `1.2`, and the commit SHA tag. For example:
+
+```sh
+docker pull bmmtechs/videotrimmer:latest
+```
+
 ## Pages and endpoints
 
 The application includes the following browser pages:
