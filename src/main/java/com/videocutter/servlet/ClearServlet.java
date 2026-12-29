@@ -27,11 +27,10 @@ public class ClearServlet extends HttpServlet {
             request.getSession().removeAttribute("trimmedFileName");
             
             JsonUtil.sendSuccess(response, "Session cleared successfully");
-            System.out.println("Session cleared for: " + sessionId);
-            
         } catch (Exception e) {
-            e.printStackTrace();
-            JsonUtil.sendError(response, "Failed to clear session: " + e.getMessage());
+            getServletContext().log("Could not clear the current video session.", e);
+            JsonUtil.sendError(response, "The session files could not be removed. Please try again.",
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         }
     }
 }

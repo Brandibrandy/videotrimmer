@@ -588,7 +588,7 @@
     <div class="upload-section" id="uploadSection">
         <div class="upload-icon">🎞️</div>
         <h3>Upload AVI Video</h3>
-        <p>Tap or drag & drop to upload (Max: 500MB)</p>
+        <p>Tap or drag & drop to upload (Max: 2 GB)</p>
         <p style="font-size: 12px; color: #999;">Supported: AVI (Audio Video Interleave)</p>
         
         <input type="file" id="videoInput" name="videoFile" accept="video/x-msvideo,.avi" style="display: none;">
@@ -926,8 +926,8 @@
             return;
         }
         
-        if (file.size > 500 * 1024 * 1024) {
-            showStatus('File too large. Maximum size is 500MB.', 'error');
+        if (file.size > 2000000000) {
+            showStatus('File too large. Maximum size is 2 GB.', 'error');
             return;
         }
         

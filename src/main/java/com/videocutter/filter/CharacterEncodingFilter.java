@@ -28,7 +28,6 @@ public class CharacterEncodingFilter implements Filter {
         
         httpRequest.setCharacterEncoding(encoding);
         httpResponse.setCharacterEncoding(encoding);
-        httpResponse.setContentType("text/html; charset=" + encoding);
         
         chain.doFilter(request, response);
     }

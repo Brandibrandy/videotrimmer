@@ -16,6 +16,7 @@
         .effective-date { color: #999; font-style: italic; margin-bottom: 20px; }
         @media (max-width: 768px) { .content { padding: 20px; } }
     </style>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/site.css">
 </head>
 <body>
     <%@ include file="header.jsp" %>
@@ -37,7 +38,7 @@
             
             <h2>Service Limitations</h2>
             <p>VideoCutter is provided "as is" with the following limitations:<br>
-            - Maximum file size: 500MB<br>
+            - Maximum file size: 2 GB<br>
             - Supported formats: MP4, MOV, AVI, MKV, WEBM, FLV, WMV<br>
             - Session timeout: 30 minutes of inactivity<br>
             - Processing time depends on file size and server load</p>

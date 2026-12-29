@@ -1,3 +1,5 @@
+com\videocutter\servlet\FilmstripServlet.class
+com\videocutter\service\FilmstripService.class
 com\videocutter\model\VideoInfo.class
 com\videocutter\service\VideoInfoService.class
 com\videocutter\util\JsonUtil.class

@@ -599,7 +599,7 @@
     <div class="upload-section" id="uploadSection">
         <div class="upload-icon">🎥</div>
         <h3>Upload MOV Video</h3>
-        <p>Tap or drag & drop to upload (Max: 500MB)</p>
+        <p>Tap or drag & drop to upload (Max: 2 GB)</p>
         <p style="font-size: 12px; color: #999;">Supported: MOV / QuickTime (H.264, ProRes, etc.)</p>
         
         <input type="file" id="videoInput" name="videoFile" accept="video/quicktime,.mov" style="display: none;">
@@ -914,8 +914,8 @@
             return;
         }
         
-        if (file.size > 500 * 1024 * 1024) {
-            showStatus('File too large. Maximum size is 500MB.', 'error');
+        if (file.size > 2000000000) {
+            showStatus('File too large. Maximum size is 2 GB.', 'error');
             return;
         }
         

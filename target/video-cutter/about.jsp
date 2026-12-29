@@ -22,6 +22,7 @@
         .stat-label { color: #666; }
         @media (max-width: 768px) { .content { padding: 20px; } }
     </style>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/site.css">
 </head>
 <body>
     <%@ include file="header.jsp" %>
@@ -32,20 +33,20 @@
             <p>VideoCutter is a professional online video trimming tool designed to make video editing simple, fast, and accessible to everyone. Founded in 2024, our mission is to provide high-quality video processing tools that are free, easy to use, and respect user privacy.</p>
             
             <h2>Our Mission</h2>
-            <p>We believe that video editing should be accessible to everyone, regardless of technical expertise. Our platform eliminates the need for complex software downloads and expensive subscriptions, allowing anyone to trim and cut videos directly in their browser.</p>
+            <p>Video Cutter provides a browser-based interface for selecting and downloading a video segment. Video files are uploaded to the server for inspection and trimming.</p>
             
             <div class="stats">
                 <div class="stat">
-                    <div class="stat-number">500K+</div>
-                    <div class="stat-label">Videos Processed</div>
+                    <div class="stat-number">10</div>
+                    <div class="stat-label">Supported formats</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-number">100K+</div>
-                    <div class="stat-label">Happy Users</div>
+                    <div class="stat-number">2 GB</div>
+                    <div class="stat-label">Maximum upload size</div>
                 </div>
                 <div class="stat">
-                    <div class="stat-number">24/7</div>
-                    <div class="stat-label">Support Available</div>
+                    <div class="stat-number">1</div>
+                    <div class="stat-label">Continuous clip per export</div>
                 </div>
             </div>
             
@@ -59,7 +60,7 @@
                 <div class="feature-card">
                     <div class="feature-icon">✂️</div>
                     <h3>Precision Cutting</h3>
-                    <p>Frame-accurate trimming with visual timeline editor</p>
+                    <p>Choose a start and end point with the timeline editor</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">⚡</div>
@@ -69,7 +70,7 @@
                 <div class="feature-card">
                     <div class="feature-icon">🔒</div>
                     <h3>Privacy First</h3>
-                    <p>All processing done on your device, files auto-deleted</p>
+                    <p>Processing runs on the server. Clear Session removes your working files.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">📱</div>
@@ -87,7 +88,7 @@
             <p>Our platform is built using cutting-edge technologies: Java Servlets for backend processing, FFmpeg for video manipulation, HTML5 video player for preview, and responsive CSS for modern design. We prioritize speed, security, and user experience in everything we build.</p>
             
             <h2>Why Choose Us?</h2>
-            <p>Unlike other online video editors, we offer completely free service with no hidden costs, no watermarks, and no registration required. Your privacy is our priority - all uploaded files are automatically deleted after your session ends. With support for all major video formats and precise frame-accurate trimming, we provide professional-grade video editing tools that anyone can use.</p>
+            <p>Trim one continuous segment from a supported video file without adding a watermark. Files are stored for the current editing session. Use Clear Session to remove them; files are not automatically removed when the session expires.</p>
         </div>
     </div>
     

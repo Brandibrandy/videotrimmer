@@ -16,6 +16,7 @@
         .last-updated { color: #999; font-style: italic; margin-bottom: 20px; }
         @media (max-width: 768px) { .content { padding: 20px; } }
     </style>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/site.css">
 </head>
 <body>
     <%@ include file="header.jsp" %>
@@ -28,9 +29,9 @@
             <p>At VideoCutter, we take your privacy seriously. This Privacy Policy explains how we collect, use, and protect your information when you use our video trimming service.</p>
             
             <h2>Information We Collect</h2>
-            <p><strong>Video Files:</strong> When you upload a video for trimming, the file is temporarily stored on our servers for processing. Files are automatically deleted immediately after your session ends or within 1 hour.</p>
-            <p><strong>Usage Data:</strong> We collect anonymous usage statistics such as file sizes, formats used, and processing times to improve our service.</p>
-            <p><strong>Cookies:</strong> We use session cookies only to maintain your editing session. No tracking cookies are used.</p>
+            <p><strong>Video Files:</strong> Uploaded videos and extracted clips are stored on the server in a directory associated with your session. Use Clear Session to remove the files. This application does not currently run automatic cleanup when a session expires.</p>
+            <p><strong>Usage Data:</strong> This application does not include an analytics integration.</p>
+            <p><strong>Cookies:</strong> The application uses the servlet session cookie to keep your editing session together.</p>
             
             <h2>How We Use Your Information</h2>
             <p>- Process and trim your video files<br>
@@ -39,7 +40,7 @@
             - Maintain service security</p>
             
             <h2>Data Storage and Security</h2>
-            <p>All video processing is done in real-time. Uploaded files are stored temporarily in encrypted directories and automatically purged. We use industry-standard security measures to protect your data during processing.</p>
+            <p>Files are processed by FFmpeg on the application server and stored under the Tomcat temporary upload directory for the session. The application does not currently encrypt these files at rest or automatically purge them when the session expires.</p>
             
             <h2>Third-Party Services</h2>
             <p>We do not share your video files with any third parties. Our service uses FFmpeg for video processing, which runs locally on our servers. No external APIs receive your video data.</p>

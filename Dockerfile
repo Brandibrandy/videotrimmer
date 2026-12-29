@@ -28,8 +28,9 @@ RUN apt-get update && \
 ENV CATALINA_HOME=/usr/local/tomcat
 ENV JAVA_OPTS="-Xms512m -Xmx2048m -Dfile.encoding=UTF-8"
 
-# Disable the shutdown port to prevent health check warnings
-RUN sed -i 's/port="8005"/port="-1"/' ${CATALINA_HOME}/conf/server.xml
+# Disable the shutdown port and allow requests large enough for 2 GB uploads.
+RUN sed -i 's/port="8005"/port="-1"/' ${CATALINA_HOME}/conf/server.xml && \
+    sed -i 's/port="8080"/port="8080" maxPostSize="2147483647"/' ${CATALINA_HOME}/conf/server.xml
 
 # Remove default ROOT app
 RUN rm -rf ${CATALINA_HOME}/webapps/*

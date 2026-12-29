@@ -1,116 +1,110 @@
 package com.videocutter.servlet;
 
+import com.google.gson.JsonObject;
 import com.videocutter.model.VideoInfo;
 import com.videocutter.service.VideoTrimService;
 import com.videocutter.util.FileUtil;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
+import com.videocutter.util.JsonUtil;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import javax.servlet.http.Part;
 import java.io.File;
 import java.io.IOException;
-import java.io.PrintWriter;
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
-import java.util.stream.Collectors;
+import java.nio.charset.StandardCharsets;
 
 @WebServlet("/api/trim")
 @MultipartConfig
 public class TrimServlet extends HttpServlet {
-    
+
     private static final long serialVersionUID = 1L;
-    private static final Gson gson = new Gson();
-    private VideoTrimService videoTrimService = new VideoTrimService();
-    
+    private final VideoTrimService videoTrimService = new VideoTrimService();
+
     @Override
-    protected void doPost(HttpServletRequest request, HttpServletResponse response) 
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        
         response.setContentType("application/json");
         response.setCharacterEncoding("UTF-8");
-        PrintWriter out = response.getWriter();
-        JsonObject jsonResponse = new JsonObject();
-        
+
         try {
-            String sessionId = request.getSession(true).getId();
-            VideoInfo videoInfo = (VideoInfo) request.getSession().getAttribute("videoInfo");
-            String uploadedFileName = (String) request.getSession().getAttribute("uploadedFileName");
-            
-            System.out.println("=== TrimServlet START ===");
-            
+            HttpSession session = request.getSession(false);
+            VideoInfo videoInfo = session == null ? null : (VideoInfo) session.getAttribute("videoInfo");
+            String uploadedFileName = session == null ? null : (String) session.getAttribute("uploadedFileName");
             if (videoInfo == null || uploadedFileName == null) {
-                jsonResponse.addProperty("success", false);
-                jsonResponse.addProperty("error", "No video found. Please upload first.");
-                out.print(gson.toJson(jsonResponse));
+                JsonUtil.sendError(response, "Upload a video before extracting a clip.",
+                    HttpServletResponse.SC_CONFLICT);
                 return;
             }
-            
-            // Read parameters from multipart form data
-            double startTime = 0;
-            double endTime = 0;
-            boolean foundStart = false;
-            boolean foundEnd = false;
-            
+
+            Double startTime = null;
+            Double endTime = null;
             for (Part part : request.getParts()) {
-                String name = part.getName();
-                if ("startTime".equals(name)) {
-                    String value = new BufferedReader(new InputStreamReader(part.getInputStream()))
-                        .lines().collect(Collectors.joining());
-                    startTime = Double.parseDouble(value);
-                    foundStart = true;
-                } else if ("endTime".equals(name)) {
-                    String value = new BufferedReader(new InputStreamReader(part.getInputStream()))
-                        .lines().collect(Collectors.joining());
-                    endTime = Double.parseDouble(value);
-                    foundEnd = true;
+                if ("startTime".equals(part.getName())) {
+                    startTime = parseTime(part);
+                } else if ("endTime".equals(part.getName())) {
+                    endTime = parseTime(part);
                 }
             }
-            
-            if (!foundStart || !foundEnd) {
-                jsonResponse.addProperty("success", false);
-                jsonResponse.addProperty("error", "Missing startTime or endTime parameters");
-                out.print(gson.toJson(jsonResponse));
+
+            if (startTime == null || endTime == null) {
+                JsonUtil.sendError(response, "Choose both a start time and an end time.",
+                    HttpServletResponse.SC_BAD_REQUEST);
                 return;
             }
-            
-            System.out.println("Trimming from " + startTime + " to " + endTime);
-            
-            File inputFile = FileUtil.getUploadedFile(sessionId, uploadedFileName);
-            File outputFile = FileUtil.getTrimmedFile(sessionId, videoInfo.getFileName());
-            
-            // Run trim in a separate thread with timeout
-            boolean success = videoTrimService.trimVideo(inputFile, outputFile, startTime, endTime);
-            
-            if (success && outputFile.exists() && outputFile.length() > 0) {
-                request.getSession().setAttribute("trimmedFileName", outputFile.getName());
-                jsonResponse.addProperty("success", true);
-                jsonResponse.addProperty("message", "Video trimmed successfully");
-                jsonResponse.addProperty("fileName", outputFile.getName());
-                jsonResponse.addProperty("fileSize", outputFile.length());
-                jsonResponse.addProperty("duration", endTime - startTime);
-                System.out.println("Trim SUCCESS! Sending response.");
-            } else {
-                jsonResponse.addProperty("success", false);
-                jsonResponse.addProperty("error", "Failed to trim video");
-                System.out.println("Trim FAILED!");
+            if (!Double.isFinite(startTime) || !Double.isFinite(endTime) ||
+                    !videoTrimService.validateTrimParams(startTime, endTime, videoInfo.getDuration())) {
+                JsonUtil.sendError(response, "Choose a valid range of at least 0.5 seconds within the video.",
+                    HttpServletResponse.SC_BAD_REQUEST);
+                return;
             }
-            
-            out.print(gson.toJson(jsonResponse));
-            out.flush();
-            System.out.println("Response sent: " + jsonResponse.toString());
-            
+
+            String sessionId = session.getId();
+            File inputFile = FileUtil.getUploadedFile(sessionId, uploadedFileName);
+            if (!inputFile.isFile()) {
+                JsonUtil.sendError(response, "The uploaded video is no longer available. Upload it again.",
+                    HttpServletResponse.SC_CONFLICT);
+                return;
+            }
+
+            File outputFile = FileUtil.getTrimmedFile(sessionId, videoInfo.getFileName());
+            if (!videoTrimService.trimVideo(inputFile, outputFile, startTime, endTime)) {
+                JsonUtil.sendError(response,
+                    "The clip could not be extracted. Check that the video is valid and try again.",
+                    JsonUtil.SC_UNPROCESSABLE_ENTITY);
+                return;
+            }
+
+            session.setAttribute("trimmedFileName", outputFile.getName());
+            JsonObject result = new JsonObject();
+            result.addProperty("success", true);
+            result.addProperty("message", "Clip extracted successfully.");
+            result.addProperty("fileName", outputFile.getName());
+            result.addProperty("fileSize", outputFile.length());
+            result.addProperty("duration", endTime - startTime);
+            JsonUtil.sendJsonResponse(response, result);
+        } catch (NumberFormatException e) {
+            JsonUtil.sendError(response, "Enter start and end times as valid numbers.",
+                HttpServletResponse.SC_BAD_REQUEST);
+        } catch (ServletException e) {
+            getServletContext().log("Could not read video trim request.", e);
+            JsonUtil.sendError(response, "The trim request could not be read. Please try again.",
+                HttpServletResponse.SC_BAD_REQUEST);
         } catch (Exception e) {
-            System.err.println("TrimServlet error: " + e.getMessage());
-            e.printStackTrace();
-            jsonResponse.addProperty("success", false);
-            jsonResponse.addProperty("error", e.getMessage());
-            out.print(gson.toJson(jsonResponse));
-            out.flush();
+            getServletContext().log("Video trim failed.", e);
+            JsonUtil.sendError(response, "The clip could not be extracted. Please try again.",
+                HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
         }
+    }
+
+    private Double parseTime(Part part) throws IOException {
+        String value = new String(part.getInputStream().readAllBytes(), StandardCharsets.UTF_8).trim();
+        if (value.isEmpty()) {
+            return null;
+        }
+        return Double.valueOf(value);
     }
 }

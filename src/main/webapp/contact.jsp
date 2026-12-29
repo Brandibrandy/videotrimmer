@@ -22,6 +22,7 @@
         .social-link { padding: 10px 20px; background: #667eea; color: white; text-decoration: none; border-radius: 8px; display: inline-block; }
         @media (max-width: 768px) { .contact-grid { grid-template-columns: 1fr; } }
     </style>
+    <link rel="stylesheet" href="${pageContext.request.contextPath}/assets/site.css">
 </head>
 <body>
     <%@ include file="header.jsp" %>
@@ -29,62 +30,22 @@
     <div class="container">
         <div class="content">
             <h1>Contact Us</h1>
-            <p>Have questions, suggestions, or need support? We're here to help! Reach out to us through any of the channels below.</p>
+            <p>This project does not currently have a connected support inbox or message service. The contact form below is informational only and does not send messages.</p>
             
             <div class="contact-grid">
                 <div class="contact-info">
                     <h2>Get in Touch</h2>
-                    <div class="info-item">
-                        <div class="info-icon">📍</div>
-                        <div>123 Video Street, Digital City, DC 12345</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">📧</div>
-                        <div>support@videocutter.com</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">📞</div>
-                        <div>+1 (555) 123-4567</div>
-                    </div>
-                    <div class="info-item">
-                        <div class="info-icon">⏰</div>
-                        <div>Monday - Friday: 9AM - 6PM EST</div>
-                    </div>
-                    
-                    <h3 style="margin: 20px 0 10px 0;">Follow Us</h3>
-                    <div class="social-links">
-                        <a href="#" class="social-link">Twitter</a>
-                        <a href="#" class="social-link">Facebook</a>
-                        <a href="#" class="social-link">Instagram</a>
-                        <a href="#" class="social-link">LinkedIn</a>
-                    </div>
+                    <h2>Local project</h2>
+                    <p>For development feedback, use the repository's issue tracker. No external contact service is configured in this application.</p>
                 </div>
                 
                 <div class="contact-form">
-                    <h2>Send us a Message</h2>
-                    <form id="contactForm">
-                        <input type="text" id="name" placeholder="Your Name" required>
-                        <input type="email" id="email" placeholder="Email Address" required>
-                        <input type="text" id="subject" placeholder="Subject" required>
-                        <textarea id="message" placeholder="Your Message" required></textarea>
-                        <button type="submit" class="submit-btn">Send Message</button>
-                    </form>
-                    <p id="formStatus" style="margin-top: 15px; color: #4caf50; display: none;"></p>
+                    <h2>How to get help</h2>
+                    <p>See the <a href="${pageContext.request.contextPath}/faq">frequently asked questions</a> for upload limits, supported formats, and trimming behavior.</p>
                 </div>
             </div>
         </div>
     </div>
-    
-    <script>
-        document.getElementById('contactForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const status = document.getElementById('formStatus');
-            status.textContent = 'Thank you! We\'ll get back to you soon.';
-            status.style.display = 'block';
-            this.reset();
-            setTimeout(() => { status.style.display = 'none'; }, 5000);
-        });
-    </script>
     
     <%@ include file="footer.jsp" %>
 </body>

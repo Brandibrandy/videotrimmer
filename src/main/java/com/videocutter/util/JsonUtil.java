@@ -9,6 +9,7 @@ import java.io.PrintWriter;
 
 public class JsonUtil {
     
+    public static final int SC_UNPROCESSABLE_ENTITY = 422;
     private static final Gson gson = new GsonBuilder().setPrettyPrinting().create();
     
     // Send JSON response

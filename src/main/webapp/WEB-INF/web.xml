@@ -13,36 +13,15 @@
         <welcome-file>index.jsp</welcome-file>
     </welcome-file-list>
     
-    <!-- ============= JSP SERVLET DECLARATIONS (Only for nice URLs) ============= -->
-    
+    <!-- The former per-format URLs remain aliases for the shared trimmer. -->
     <servlet>
         <servlet-name>HomePage</servlet-name>
         <jsp-file>/index.jsp</jsp-file>
     </servlet>
     
     <servlet>
-        <servlet-name>MP4Trimmer</servlet-name>
-        <jsp-file>/mp4-trimmer.jsp</jsp-file>
-    </servlet>
-    
-    <servlet>
-        <servlet-name>MOVTrimmer</servlet-name>
-        <jsp-file>/mov-trimmer.jsp</jsp-file>
-    </servlet>
-    
-    <servlet>
-        <servlet-name>AVITrimmer</servlet-name>
-        <jsp-file>/avi-trimmer.jsp</jsp-file>
-    </servlet>
-    
-    <servlet>
-        <servlet-name>MKVTrimmer</servlet-name>
-        <jsp-file>/mkv-trimmer.jsp</jsp-file>
-    </servlet>
-    
-    <servlet>
-        <servlet-name>WEBMTrimmer</servlet-name>
-        <jsp-file>/webm-trimmer.jsp</jsp-file>
+        <servlet-name>VideoTrimmer</servlet-name>
+        <jsp-file>/index.jsp</jsp-file>
     </servlet>
     
     <!-- Static Page Servlets -->
@@ -71,43 +50,25 @@
         <jsp-file>/terms.jsp</jsp-file>
     </servlet>
     
-    <!-- ============= JSP SERVLET MAPPINGS (Nice URLs) ============= -->
-    
     <servlet-mapping>
         <servlet-name>HomePage</servlet-name>
         <url-pattern>/videotrimmer</url-pattern>
         <url-pattern>/home</url-pattern>
-        <url-pattern>/</url-pattern>
     </servlet-mapping>
     
     <servlet-mapping>
-        <servlet-name>MP4Trimmer</servlet-name>
-        <url-pattern>/trim/mp4</url-pattern>
+        <servlet-name>VideoTrimmer</servlet-name>
+        <url-pattern>/trim/*</url-pattern>
         <url-pattern>/mp4-cutter</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>MOVTrimmer</servlet-name>
-        <url-pattern>/trim/mov</url-pattern>
         <url-pattern>/mov-cutter</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>AVITrimmer</servlet-name>
-        <url-pattern>/trim/avi</url-pattern>
         <url-pattern>/avi-cutter</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>MKVTrimmer</servlet-name>
-        <url-pattern>/trim/mkv</url-pattern>
         <url-pattern>/mkv-cutter</url-pattern>
-    </servlet-mapping>
-    
-    <servlet-mapping>
-        <servlet-name>WEBMTrimmer</servlet-name>
-        <url-pattern>/trim/webm</url-pattern>
         <url-pattern>/webm-cutter</url-pattern>
+        <url-pattern>/mp4-trimmer.jsp</url-pattern>
+        <url-pattern>/mov-trimmer.jsp</url-pattern>
+        <url-pattern>/avi-trimmer.jsp</url-pattern>
+        <url-pattern>/mkv-trimmer.jsp</url-pattern>
+        <url-pattern>/webm-trimmer.jsp</url-pattern>
     </servlet-mapping>
     
     <!-- Static Page Mappings -->
@@ -147,6 +108,14 @@
     
     <!-- MIME Type Mappings -->
     <mime-mapping>
+        <extension>css</extension>
+        <mime-type>text/css</mime-type>
+    </mime-mapping>
+    <mime-mapping>
+        <extension>js</extension>
+        <mime-type>application/javascript</mime-type>
+    </mime-mapping>
+    <mime-mapping>
         <extension>mp4</extension>
         <mime-type>video/mp4</mime-type>
     </mime-mapping>
@@ -169,11 +138,19 @@
     
     <!-- Error Pages -->
     <error-page>
+        <error-code>400</error-code>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
         <error-code>404</error-code>
-        <location>/index.jsp</location>
+        <location>/error.jsp</location>
+    </error-page>
+    <error-page>
+        <error-code>405</error-code>
+        <location>/error.jsp</location>
     </error-page>
     <error-page>
         <error-code>500</error-code>
-        <location>/index.jsp</location>
+        <location>/error.jsp</location>
     </error-page>
 </web-app>
